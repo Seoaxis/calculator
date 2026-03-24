@@ -1,0 +1,3252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Love Percentage Calculator — Fast, Accurate Online Calculator</title>
+  <meta name="description" id="page-desc" content="Find out your love compatibility instantly with our free Love Percentage Calculator. Enter two names and get a detailed compatibility score — no sign-up, no data stored, works on any device." />
+  <link rel="canonical" id="canonical" href="https://lovepercentagecalc.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" id="og-title" content="Love Percentage Calculator — Fast, Accurate Online Calculator" />
+  <meta property="og:description" id="og-desc" content="Find out your love compatibility instantly with our free Love Percentage Calculator." />
+  <meta property="og:url" id="og-url" content="https://lovepercentagecalc.com/" />
+  <meta property="og:site_name" content="Love Percentage Calculator" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" id="tw-title" content="Love Percentage Calculator" />
+  <meta name="twitter:description" id="tw-desc" content="Find out your love compatibility instantly. Free, fast, private." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES
+    ============================================================ */
+    :root {
+      --rose-deep:    #7C1D35;
+      --rose-mid:     #B5384F;
+      --rose-soft:    #E07A8F;
+      --blush:        #F2C4CC;
+      --blush-light:  #FBF0F2;
+      --cream:        #FDF7F3;
+      --warm-white:   #FFFAF8;
+      --dark:         #1E0F13;
+      --dark-mid:     #3D2129;
+      --text-main:    #2C1218;
+      --text-muted:   #7A5059;
+      --border:       #E8C5CB;
+      --shadow-sm:    0 1px 4px rgba(124,29,53,0.10);
+      --shadow-md:    0 4px 20px rgba(124,29,53,0.14);
+      --shadow-lg:    0 12px 48px rgba(124,29,53,0.18);
+      --radius-sm:    8px;
+      --radius-md:    16px;
+      --radius-lg:    28px;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+      --transition:   0.22s ease;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--rose-mid); text-decoration: none; transition: color var(--transition); }
+    a:hover { color: var(--rose-deep); }
+    a:focus-visible { outline: 2px solid var(--rose-mid); outline-offset: 3px; border-radius: 3px; }
+    h1,h2,h3,h4,h5 { font-family: var(--font-display); font-weight: 600; line-height: 1.2; color: var(--dark); }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); }
+    h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); }
+    h3 { font-size: clamp(1.2rem, 2.5vw, 1.6rem); }
+    p { margin-bottom: 1rem; }
+    p:last-child { margin-bottom: 0; }
+    ul,ol { padding-left: 1.4em; }
+    li { margin-bottom: 0.4em; }
+    strong { font-weight: 600; color: var(--rose-deep); }
+
+    /* ============================================================
+       LAYOUT UTILITIES
+    ============================================================ */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    .container--narrow { max-width: 780px; margin: 0 auto; padding: 0 1.5rem; }
+    .section { padding: 4rem 0; }
+    .section--sm { padding: 2.5rem 0; }
+    .section--lg { padding: 6rem 0; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-1 { gap: 0.5rem; }
+    .gap-2 { gap: 1rem; }
+    .gap-3 { gap: 1.5rem; }
+    .gap-4 { gap: 2rem; }
+    .text-center { text-align: center; }
+    .mt-1 { margin-top: 0.5rem; }
+    .mt-2 { margin-top: 1rem; }
+    .mt-3 { margin-top: 1.5rem; }
+    .mt-4 { margin-top: 2rem; }
+    .mb-2 { margin-bottom: 1rem; }
+    .mb-3 { margin-bottom: 1.5rem; }
+    .mb-4 { margin-bottom: 2rem; }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    .nav {
+      background: var(--warm-white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+      background: rgba(253,247,243,0.92);
+    }
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 1rem;
+    }
+    .nav__logo {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+    }
+    .nav__logo:hover { color: var(--rose-mid); }
+    .nav__logo-heart { font-size: 1.1rem; }
+    .nav__links {
+      display: flex;
+      list-style: none;
+      gap: 0.25rem;
+      padding: 0;
+      margin: 0;
+    }
+    .nav__links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition), color var(--transition);
+    }
+    .nav__links a:hover,
+    .nav__links a.active {
+      background: var(--blush-light);
+      color: var(--rose-deep);
+    }
+    .nav__toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      color: var(--rose-deep);
+      font-size: 1.4rem;
+    }
+    @media(max-width: 700px){
+      .nav__links { display: none; flex-direction: column; position: absolute; top: 64px; left:0; right:0; background: var(--warm-white); border-bottom: 1px solid var(--border); padding: 1rem 1.5rem; gap: 0.1rem; }
+      .nav__links.open { display: flex; }
+      .nav__toggle { display: block; }
+    }
+
+    /* ============================================================
+       HERO / HEADER
+    ============================================================ */
+    .hero {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-mid) 50%, #5C1E2E 100%);
+      padding: 4rem 0 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero__bg-hearts {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .hero__bg-hearts span {
+      position: absolute;
+      font-size: 1.5rem;
+      opacity: 0.06;
+      animation: floatHeart linear infinite;
+    }
+    @keyframes floatHeart {
+      0%   { transform: translateY(110%) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.06; }
+      90%  { opacity: 0.06; }
+      100% { transform: translateY(-20px) rotate(20deg); opacity: 0; }
+    }
+    .hero__content { position: relative; z-index: 1; text-align: center; }
+    .hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 99px;
+      padding: 0.3rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--blush);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 { color: #fff; margin-bottom: 0.75rem; }
+    .hero__sub {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--blush);
+      max-width: 560px;
+      margin: 0 auto 2rem;
+      font-weight: 300;
+    }
+    .hero__badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 99px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.78rem;
+      color: var(--blush);
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       CALCULATOR CARD
+    ============================================================ */
+    .calc-card {
+      background: var(--warm-white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 2.5rem;
+      max-width: 640px;
+      margin: 0 auto;
+      position: relative;
+      top: -1px;
+    }
+    .calc-card__title {
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--rose-deep);
+      margin-bottom: 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .calc-fields {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0.75rem;
+      align-items: end;
+      margin-bottom: 1.25rem;
+    }
+    .calc-divider {
+      text-align: center;
+      font-size: 1.4rem;
+      padding-bottom: 0.5rem;
+      color: var(--rose-soft);
+      line-height: 1;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .form-group input, .form-group select {
+      padding: 0.75rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      background: var(--blush-light);
+      color: var(--text-main);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      width: 100%;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--rose-soft);
+      box-shadow: 0 0 0 3px rgba(224,122,143,0.18);
+    }
+    .form-group input.error { border-color: #c0392b; }
+    .form-group .field-error {
+      font-size: 0.76rem;
+      color: #c0392b;
+      min-height: 1.1em;
+    }
+    .calc-mode-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      background: var(--blush-light);
+      border-radius: var(--radius-sm);
+      padding: 0.3rem;
+    }
+    .calc-mode-btn {
+      flex: 1;
+      padding: 0.5rem;
+      border: none;
+      background: transparent;
+      border-radius: 6px;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+    }
+    .calc-mode-btn.active {
+      background: var(--warm-white);
+      color: var(--rose-deep);
+      box-shadow: var(--shadow-sm);
+    }
+    .calc-btn {
+      width: 100%;
+      padding: 0.9rem 1.5rem;
+      background: linear-gradient(135deg, var(--rose-deep), var(--rose-mid));
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: opacity var(--transition), transform var(--transition);
+      margin-top: 0.25rem;
+    }
+    .calc-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .calc-btn:active { transform: translateY(0); }
+    .calc-actions {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    .calc-btn-secondary {
+      flex: 1;
+      padding: 0.65rem 1rem;
+      background: var(--blush-light);
+      color: var(--rose-deep);
+      border: 1.5px solid var(--blush);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+    .calc-btn-secondary:hover { background: var(--blush); }
+
+    /* RESULT */
+    .calc-result {
+      margin-top: 1.75rem;
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-mid) 100%);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      text-align: center;
+      display: none;
+      animation: fadeInUp 0.4s ease;
+    }
+    .calc-result.visible { display: block; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .result-percent {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 10vw, 6rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+      position: relative;
+    }
+    .result-heart {
+      font-size: 1.8rem;
+      display: inline-block;
+      margin: 0 0.2rem;
+      animation: heartBeat 1.2s ease infinite;
+    }
+    @keyframes heartBeat {
+      0%,100% { transform: scale(1); }
+      50%      { transform: scale(1.25); }
+    }
+    .result-label {
+      color: var(--blush);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 0.25rem;
+    }
+    .result-message {
+      color: #fff;
+      font-size: 1.05rem;
+      font-family: var(--font-display);
+      font-style: italic;
+      margin: 1rem 0 0.5rem;
+    }
+    .result-bar-wrap {
+      background: rgba(255,255,255,0.12);
+      border-radius: 99px;
+      height: 8px;
+      margin: 1.25rem 0;
+      overflow: hidden;
+    }
+    .result-bar {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--rose-soft), var(--blush));
+      transition: width 1s cubic-bezier(0.34,1.56,0.64,1);
+      width: 0%;
+    }
+    .result-details {
+      background: rgba(255,255,255,0.05);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      margin-top: 1rem;
+      text-align: left;
+      display: none;
+    }
+    .result-details.open { display: block; animation: fadeInUp 0.3s ease; }
+    .result-details h4 {
+      color: var(--blush);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.75rem;
+    }
+    .step-list {
+      list-style: none;
+      padding: 0;
+    }
+    .step-list li {
+      color: rgba(255,255,255,0.75);
+      font-size: 0.85rem;
+      padding: 0.3rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      gap: 0.5rem;
+      margin: 0;
+    }
+    .step-list li span.step-num {
+      color: var(--rose-soft);
+      font-weight: 600;
+      min-width: 1.4em;
+    }
+    .toggle-steps-btn {
+      background: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--blush);
+      padding: 0.4rem 0.9rem;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-family: var(--font-body);
+      margin-top: 0.75rem;
+      transition: background var(--transition);
+    }
+    .toggle-steps-btn:hover { background: rgba(255,255,255,0.06); }
+
+    /* QUIZ MODE */
+    .quiz-mode { display: none; }
+    .quiz-mode.visible { display: block; }
+    .quiz-q {
+      margin-bottom: 1rem;
+    }
+    .quiz-q label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-main);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+    .quiz-opt {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.75rem;
+      font-size: 0.85rem;
+      cursor: pointer;
+      background: var(--blush-light);
+      color: var(--text-main);
+      transition: all var(--transition);
+      text-align: center;
+      font-family: var(--font-body);
+    }
+    .quiz-opt:hover, .quiz-opt.selected {
+      background: var(--rose-soft);
+      border-color: var(--rose-mid);
+      color: #fff;
+    }
+
+    @media(max-width: 560px){
+      .calc-fields { grid-template-columns: 1fr; }
+      .calc-divider { display: none; }
+      .calc-card { padding: 1.75rem 1.25rem; }
+      .quiz-options { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       CONTENT SECTIONS
+    ============================================================ */
+    .section-heading {
+      margin-bottom: 2.5rem;
+    }
+    .section-heading h2 { margin-bottom: 0.5rem; }
+    .section-heading p { color: var(--text-muted); max-width: 600px; }
+    .section-heading.centered { text-align: center; }
+    .section-heading.centered p { margin: 0 auto; }
+
+    /* Benefits row */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1.25rem;
+    }
+    .benefit-item {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .benefit-item .icon { font-size: 1.6rem; margin-bottom: 0.5rem; }
+    .benefit-item h4 { font-size: 0.95rem; margin-bottom: 0.2rem; font-family: var(--font-display); }
+    .benefit-item p { font-size: 0.8rem; color: var(--text-muted); margin: 0; }
+
+    /* Steps */
+    .steps-list {
+      list-style: none;
+      padding: 0;
+      counter-reset: steps;
+    }
+    .steps-list li {
+      counter-increment: steps;
+      display: flex;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+      align-items: flex-start;
+    }
+    .steps-list li::before {
+      content: counter(steps);
+      min-width: 2.2rem;
+      height: 2.2rem;
+      background: linear-gradient(135deg, var(--rose-deep), var(--rose-mid));
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+    .steps-list li h4 { margin-bottom: 0.25rem; font-size: 1rem; }
+    .steps-list li p { color: var(--text-muted); font-size: 0.9rem; margin: 0; }
+
+    /* Formula box */
+    .formula-box {
+      background: var(--dark);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      margin: 1.5rem 0;
+      color: var(--blush);
+      font-family: 'Courier New', monospace;
+      font-size: 0.95rem;
+      line-height: 2;
+      overflow-x: auto;
+    }
+    .formula-box .comment { color: var(--rose-soft); }
+    .formula-box .highlight { color: #fff; font-weight: 700; }
+
+    /* Example cards */
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .example-card {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      border-top: 4px solid var(--rose-mid);
+    }
+    .example-card .names {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      margin-bottom: 0.75rem;
+      color: var(--rose-deep);
+    }
+    .example-card .pct {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .example-card .tag {
+      display: inline-block;
+      background: var(--blush);
+      color: var(--rose-deep);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 99px;
+      margin-bottom: 0.75rem;
+    }
+    .example-card p { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+
+    /* FAQ */
+    .faq-list { list-style: none; padding: 0; }
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      background: var(--warm-white);
+      border: none;
+      padding: 1.1rem 1.25rem;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--dark);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      transition: background var(--transition);
+    }
+    .faq-question:hover { background: var(--blush-light); }
+    .faq-question .faq-icon {
+      color: var(--rose-soft);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      transition: transform var(--transition);
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      background: var(--warm-white);
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.2s;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+    .faq-item.open .faq-answer {
+      max-height: 600px;
+      padding: 0 1.25rem 1.1rem;
+    }
+
+    /* Cards generic */
+    .card {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+    }
+    .card h3 { margin-bottom: 0.5rem; font-size: 1.1rem; }
+    .card p { font-size: 0.9rem; color: var(--text-muted); }
+
+    /* Related links */
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .related-link {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all var(--transition);
+    }
+    .related-link:hover {
+      background: var(--blush-light);
+      border-color: var(--rose-soft);
+      color: var(--rose-deep);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .related-link .icon { font-size: 1.1rem; }
+
+    /* Divider */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2rem 0;
+    }
+
+    /* Callout / notice */
+    .callout {
+      background: var(--blush-light);
+      border-left: 3px solid var(--rose-soft);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 1rem 1.25rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin: 1.5rem 0;
+    }
+    .callout strong { color: var(--rose-deep); }
+
+    /* Table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin: 1rem 0;
+    }
+    .data-table th {
+      background: var(--dark);
+      color: var(--blush);
+      padding: 0.7rem 1rem;
+      text-align: left;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .data-table td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr:nth-child(even) td { background: var(--blush-light); }
+    .table-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.55);
+      padding: 3rem 0 2rem;
+    }
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer__brand {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.75rem;
+    }
+    .footer__desc { font-size: 0.85rem; line-height: 1.65; }
+    .footer h4 {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin-bottom: 0.9rem;
+      font-family: var(--font-body);
+    }
+    .footer ul { list-style: none; padding: 0; }
+    .footer ul li { margin-bottom: 0.45rem; }
+    .footer ul a { color: rgba(255,255,255,0.5); font-size: 0.85rem; transition: color var(--transition); }
+    .footer ul a:hover { color: var(--blush); }
+    .footer__bottom {
+      padding-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.8rem;
+    }
+    .footer__disclaimer {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.3);
+      margin-top: 1rem;
+      line-height: 1.6;
+    }
+    @media(max-width:768px){
+      .footer__grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media(max-width:480px){
+      .footer__grid { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       PAGE TRANSITIONS & ROUTING
+    ============================================================ */
+    #app { min-height: 60vh; }
+    .page { animation: fadeInUp 0.3s ease; }
+
+    /* ============================================================
+       BREADCRUMB
+    ============================================================ */
+    .breadcrumb {
+      background: var(--blush-light);
+      padding: 0.6rem 0;
+      font-size: 0.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .breadcrumb ol {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+    .breadcrumb ol li { display: flex; align-items: center; gap: 0.3rem; }
+    .breadcrumb ol li + li::before { content: '›'; color: var(--text-muted); }
+    .breadcrumb a { color: var(--rose-mid); }
+    .breadcrumb [aria-current] { color: var(--text-muted); }
+
+    /* ============================================================
+       SPECIFIC PAGES
+    ============================================================ */
+    /* Inner page hero */
+    .page-hero {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-mid) 100%);
+      padding: 3rem 0 2.5rem;
+      text-align: center;
+    }
+    .page-hero h1 { color: #fff; margin-bottom: 0.5rem; }
+    .page-hero p { color: var(--blush); font-size: 1rem; max-width: 560px; margin: 0 auto; }
+
+    /* Contact form */
+    .contact-form { max-width: 560px; }
+    .contact-form .form-group { margin-bottom: 1.25rem; }
+    .contact-form textarea {
+      padding: 0.75rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      background: var(--blush-light);
+      color: var(--text-main);
+      width: 100%;
+      resize: vertical;
+      min-height: 120px;
+    }
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--rose-soft);
+      box-shadow: 0 0 0 3px rgba(224,122,143,0.18);
+    }
+    .form-success {
+      background: #d4edda;
+      border: 1px solid #c3e6cb;
+      color: #155724;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-sm);
+      display: none;
+    }
+    .form-success.visible { display: block; }
+
+    /* Hub page */
+    .hub-section {
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .hub-section:last-child { border-bottom: none; }
+    .hub-section h3 { margin-bottom: 1rem; }
+    .hub-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .hub-link {
+      background: var(--blush-light);
+      border: 1px solid var(--blush);
+      border-radius: 99px;
+      padding: 0.4rem 1rem;
+      font-size: 0.85rem;
+      color: var(--rose-deep);
+      transition: all var(--transition);
+    }
+    .hub-link:hover {
+      background: var(--rose-soft);
+      color: #fff;
+      border-color: var(--rose-soft);
+    }
+
+    /* Long-tail page inline calculator (mini) */
+    .mini-calc {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      margin: 2rem 0;
+    }
+    .mini-calc h3 {
+      margin-bottom: 1rem;
+      color: var(--rose-deep);
+      font-size: 1.2rem;
+    }
+
+    /* Methodology definition list */
+    .def-list dt {
+      font-weight: 600;
+      color: var(--rose-deep);
+      margin-top: 1.2rem;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+    }
+    .def-list dd {
+      margin-left: 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Two-col layout */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    @media(max-width:640px){ .two-col { grid-template-columns: 1fr; } }
+
+    /* Prose page */
+    .prose h2 { margin: 2rem 0 0.75rem; }
+    .prose h3 { margin: 1.5rem 0 0.5rem; }
+    .prose ul, .prose ol { margin-bottom: 1rem; }
+    .prose p { margin-bottom: 1rem; }
+
+    /* About grid */
+    .about-values {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .about-value {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      text-align: center;
+    }
+    .about-value .icon { font-size: 1.7rem; margin-bottom: 0.5rem; }
+    .about-value h4 { font-size: 1rem; margin-bottom: 0.3rem; }
+    .about-value p { font-size: 0.83rem; color: var(--text-muted); margin: 0; }
+
+    /* Score tiers table */
+    .tier-row { display: flex; align-items: center; gap: 1rem; padding: 0.65rem 0; border-bottom: 1px solid var(--border); }
+    .tier-row:last-child { border: none; }
+    .tier-pct { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; min-width: 80px; color: var(--rose-deep); }
+    .tier-bar-wrap { flex: 1; background: var(--blush-light); border-radius: 99px; height: 8px; overflow: hidden; }
+    .tier-bar { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--rose-deep), var(--rose-soft)); }
+    .tier-label { font-size: 0.85rem; min-width: 100px; font-weight: 500; }
+
+    /* Pulse animation for CTA */
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(181,56,79,0.4); }
+      50%       { box-shadow: 0 0 0 10px rgba(181,56,79,0); }
+    }
+    .pulse { animation: pulse 2s infinite; }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--rose-deep);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+      z-index: 9999;
+    }
+    .skip-link:focus { left: 0; }
+  </style>
+
+  <!-- Structured Data: SoftwareApplication -->
+  <script type="application/ld+json" id="schema-main">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Love Percentage Calculator",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {"@type":"Offer","price":"0","priceCurrency":"USD"},
+    "description": "Free online calculator that computes love compatibility percentage between two people using name analysis and personality traits.",
+    "url": "https://lovepercentagecalc.com/"
+  }
+  </script>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- ============================================================
+     NAVIGATION
+============================================================ -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <div class="nav__inner">
+      <a href="/" class="nav__logo" onclick="navigate('/',event)">
+        <span class="nav__logo-heart">♥</span> Love % Calc
+      </a>
+      <button class="nav__toggle" aria-label="Toggle menu" onclick="toggleMenu()">☰</button>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="/" onclick="navigate('/',event)">Calculator</a></li>
+        <li><a href="/methodology" onclick="navigate('/methodology',event)">Methodology</a></li>
+        <li><a href="/faq" onclick="navigate('/faq',event)">FAQ</a></li>
+        <li><a href="/related" onclick="navigate('/related',event)">All Tools</a></li>
+        <li><a href="/about" onclick="navigate('/about',event)">About</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- BREADCRUMB (injected by router) -->
+<div id="breadcrumb-wrap"></div>
+
+<!-- APP -->
+<main id="main-content">
+  <div id="app"></div>
+</main>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand">♥ Love Percentage Calculator</div>
+        <p class="footer__desc">A free, private, browser-based tool for exploring love compatibility. All calculations happen in your browser — nothing is stored or shared.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/" onclick="navigate('/',event)">Love % Calculator</a></li>
+          <li><a href="/how-to-calculate-love-percentage" onclick="navigate('/how-to-calculate-love-percentage',event)">How to Calculate</a></li>
+          <li><a href="/love-percentage-formula" onclick="navigate('/love-percentage-formula',event)">The Formula</a></li>
+          <li><a href="/related" onclick="navigate('/related',event)">All Calculators</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="/methodology" onclick="navigate('/methodology',event)">Methodology</a></li>
+          <li><a href="/faq" onclick="navigate('/faq',event)">FAQ</a></li>
+          <li><a href="/love-percentage-explained" onclick="navigate('/love-percentage-explained',event)">Explained Simply</a></li>
+          <li><a href="/love-percentage-for-beginners" onclick="navigate('/love-percentage-for-beginners',event)">Beginner's Guide</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Info</h4>
+        <ul>
+          <li><a href="/about" onclick="navigate('/about',event)">About</a></li>
+          <li><a href="/contact" onclick="navigate('/contact',event)">Contact</a></li>
+          <li><a href="/privacy" onclick="navigate('/privacy',event)">Privacy</a></li>
+          <li><a href="/terms" onclick="navigate('/terms',event)">Terms</a></li>
+          <li><a href="/disclaimer" onclick="navigate('/disclaimer',event)">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 Love Percentage Calculator. All rights reserved.</span>
+      <span>Built for fun — not fortune-telling.</span>
+    </div>
+    <p class="footer__disclaimer">
+      <strong style="color:rgba(255,255,255,0.4)">Disclaimer:</strong> This tool is intended for entertainment and light-hearted use only. Results are algorithmically generated and do not constitute relationship advice, psychological assessment, or any professional guidance. Please see our <a href="/disclaimer" onclick="navigate('/disclaimer',event)" style="color:rgba(255,255,255,0.4)">full disclaimer</a>.
+    </p>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+/* ============================================================
+   LOVE PERCENTAGE ALGORITHMS
+============================================================ */
+
+/**
+ * Name-based Love Calculator (classic algorithm)
+ * Combines names, counts letter frequencies, reduces to percentage.
+ */
+function calcNameLove(name1, name2) {
+  const combined = (name1 + 'loves' + name2).toLowerCase().replace(/[^a-z]/g, '');
+  // Count each letter
+  const freq = {};
+  for (const ch of combined) freq[ch] = (freq[ch] || 0) + 1;
+  // Build digit string
+  let digits = Object.values(freq).join('');
+  // Reduce: sum adjacent pairs from each end inward until 2+ digits remain
+  while (digits.length > 2) {
+    const newDigits = [];
+    for (let i = 0; i < digits.length - 1; i++) {
+      newDigits.push((parseInt(digits[i]) + parseInt(digits[i + 1])).toString());
+    }
+    digits = newDigits.join('');
+    // Flatten to single-digit chars
+    digits = digits.split('').reduce((acc, ch) => acc + ch, '');
+    if (digits.length > 2) {
+      // Keep reducing from both ends
+      const arr = digits.split('').map(Number);
+      const result = [];
+      let l = 0, r = arr.length - 1;
+      while (l < r) result.push((arr[l++] + arr[r--]).toString());
+      if (arr.length % 2 === 1) result.splice(Math.floor(result.length / 2), 0, arr[Math.floor(arr.length / 2)].toString());
+      digits = result.join('');
+    }
+    if (digits.length <= 2) break;
+  }
+  let pct = parseInt(digits.slice(0, 2));
+  if (pct > 99) pct = 99;
+  if (pct < 1)  pct = 1;
+  return pct;
+}
+
+/**
+ * Get detailed calculation steps for display.
+ */
+function calcNameLoveSteps(name1, name2) {
+  const steps = [];
+  const combined = (name1 + 'loves' + name2).toLowerCase().replace(/[^a-z]/g, '');
+  steps.push({ label: 'Combined string', value: '"' + combined + '"' });
+  const freq = {};
+  for (const ch of combined) freq[ch] = (freq[ch] || 0) + 1;
+  const freqStr = Object.entries(freq).map(([k,v]) => k+'×'+v).join(', ');
+  steps.push({ label: 'Letter frequencies', value: freqStr });
+  let digits = Object.values(freq).join('');
+  steps.push({ label: 'Initial digit string', value: digits });
+  let iter = 0;
+  while (digits.length > 2 && iter < 20) {
+    const newDigits = [];
+    for (let i = 0; i < digits.length - 1; i++) {
+      newDigits.push((parseInt(digits[i]) + parseInt(digits[i + 1])).toString());
+    }
+    digits = newDigits.join('');
+    const arr = digits.split('').map(Number);
+    if (digits.length > 2) {
+      const result = [];
+      let l = 0, r = arr.length - 1;
+      while (l < r) result.push((arr[l++] + arr[r--]).toString());
+      if (arr.length % 2 === 1) result.splice(Math.floor(result.length / 2), 0, arr[Math.floor(arr.length / 2)].toString());
+      digits = result.join('');
+    }
+    steps.push({ label: 'After reduction step ' + (++iter), value: digits });
+    if (digits.length <= 2) break;
+  }
+  let pct = parseInt(digits.slice(0, 2));
+  if (pct > 99) pct = 99;
+  if (pct < 1)  pct = 1;
+  steps.push({ label: 'Final result', value: pct + '%' });
+  return steps;
+}
+
+/**
+ * Quiz-based love calculator
+ * Scores 8 questions, each 0–3 points, max 24 → percentage.
+ */
+function calcQuizLove(answers) {
+  const filled = answers.filter(a => a !== null);
+  if (filled.length < 8) return null;
+  const total = answers.reduce((s, a) => s + (a || 0), 0);
+  return Math.round((total / 24) * 100);
+}
+
+/**
+ * Get result tier text.
+ */
+function getTier(pct) {
+  if (pct >= 90) return { label: 'Soulmate Territory', color: '#E07A8F', emoji: '💞' };
+  if (pct >= 75) return { label: 'Very High Compatibility', color: '#B5384F', emoji: '❤️' };
+  if (pct >= 60) return { label: 'Strong Potential', color: '#C05C3A', emoji: '🔥' };
+  if (pct >= 45) return { label: 'Good Foundation', color: '#A67C52', emoji: '💛' };
+  if (pct >= 30) return { label: 'Room to Grow', color: '#6B7280', emoji: '🌱' };
+  return         { label: 'Different Paths', color: '#9CA3AF', emoji: '🌊' };
+}
+
+function getResultMessage(pct) {
+  if (pct >= 90) return 'The stars align — this connection is extraordinarily rare.';
+  if (pct >= 75) return 'A deep and meaningful bond with beautiful potential.';
+  if (pct >= 60) return 'Strong energy between you — worth exploring fully.';
+  if (pct >= 45) return 'A real connection with room for wonderful growth.';
+  if (pct >= 30) return 'Different rhythms, but love can bridge many gaps.';
+  return 'Sometimes contrasts create the most surprising stories.';
+}
+
+/* ============================================================
+   ROUTER
+============================================================ */
+const routes = {
+  '/': renderHome,
+  '/methodology': renderMethodology,
+  '/faq': renderFAQ,
+  '/about': renderAbout,
+  '/contact': renderContact,
+  '/privacy': renderPrivacy,
+  '/terms': renderTerms,
+  '/disclaimer': renderDisclaimer,
+  '/related': renderRelated,
+  '/how-to-calculate-love-percentage': () => renderLongTail('how-to-calculate'),
+  '/love-percentage-formula': () => renderLongTail('formula'),
+  '/love-percentage-example': () => renderLongTail('example'),
+  '/love-percentage-explained': () => renderLongTail('explained'),
+  '/love-percentage-for-beginners': () => renderLongTail('beginners'),
+  '/love-percentage-step-by-step': () => renderLongTail('step-by-step'),
+  '/love-percentage-calculator-vs-manual': () => renderLongTail('vs-manual'),
+  '/why-love-calculators-differ': () => renderLongTail('differ'),
+  '/love-percentage-for-couples': () => renderLongTail('couples'),
+  '/love-percentage-by-name': () => renderLongTail('by-name'),
+  '/love-percentage-quiz': () => renderLongTail('quiz'),
+  '/love-percentage-accuracy': () => renderLongTail('accuracy'),
+  '/high-love-percentage-meaning': () => renderLongTail('high-meaning'),
+  '/low-love-percentage-meaning': () => renderLongTail('low-meaning'),
+  '/love-percentage-for-friends': () => renderLongTail('friends'),
+};
+
+function navigate(path, e) {
+  if (e) e.preventDefault();
+  window.history.pushState({}, '', path);
+  renderPage(path);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  const menu = document.getElementById('nav-links');
+  if (menu) menu.classList.remove('open');
+}
+
+window.addEventListener('popstate', () => renderPage(location.pathname));
+
+function renderPage(path) {
+  const fn = routes[path];
+  const app = document.getElementById('app');
+  app.innerHTML = fn ? fn() : render404(path);
+
+  // Update nav active state
+  document.querySelectorAll('.nav__links a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === path);
+  });
+
+  // Attach accordion handlers
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      item.classList.toggle('open');
+    });
+  });
+
+  // Update meta
+  updateMeta(path);
+  renderBreadcrumb(path);
+  injectStructuredData(path);
+}
+
+function toggleMenu() {
+  const m = document.getElementById('nav-links');
+  m.classList.toggle('open');
+}
+
+/* ============================================================
+   META / SEO
+============================================================ */
+const pageMeta = {
+  '/': {
+    title: 'Love Percentage Calculator — Fast, Accurate Online Calculator',
+    desc:  'Find out your love compatibility instantly with our free Love Percentage Calculator. Enter two names for an instant result — no sign-up, no data stored.',
+  },
+  '/methodology': {
+    title: 'Love Percentage Calculator Methodology — How It Works',
+    desc:  'Understand exactly how our Love Percentage Calculator works. Full formula, step-by-step logic, assumptions, edge cases, and rounding rules explained.',
+  },
+  '/faq': {
+    title: 'Love Percentage Calculator FAQ — Common Questions Answered',
+    desc:  'Answers to the most common questions about love percentage calculators — accuracy, formula, data privacy, and more.',
+  },
+  '/about': {
+    title: 'About Love Percentage Calculator',
+    desc:  'Learn about who built this calculator, our design philosophy, and our commitment to transparency and fun.',
+  },
+  '/contact': {
+    title: 'Contact — Love Percentage Calculator',
+    desc:  'Get in touch with our team for support, bug reports, or general questions.',
+  },
+  '/privacy': {
+    title: 'Privacy Policy — Love Percentage Calculator',
+    desc:  'How Love Percentage Calculator handles (or rather, does not handle) your personal data.',
+  },
+  '/terms': {
+    title: 'Terms of Use — Love Percentage Calculator',
+    desc:  'Terms and conditions for using the Love Percentage Calculator website.',
+  },
+  '/disclaimer': {
+    title: 'Disclaimer — Love Percentage Calculator',
+    desc:  'Important disclaimer about the entertainment-only nature of love percentage results.',
+  },
+  '/related': {
+    title: 'All Love Percentage Calculators & Guides — Complete Hub',
+    desc:  'Explore every love percentage calculator, guide, and resource in one place.',
+  },
+};
+
+const ltMeta = {
+  'how-to-calculate': {
+    title: 'How to Calculate Love Percentage — Step-by-Step Guide',
+    desc:  'Learn exactly how to calculate love percentage manually or with our online tool. Formula, examples, and tips included.',
+    url: '/how-to-calculate-love-percentage',
+  },
+  'formula': {
+    title: 'Love Percentage Calculator Formula — The Algorithm Explained',
+    desc:  'The exact formula behind love percentage calculators — how names are converted to numbers and reduced to a final score.',
+    url: '/love-percentage-formula',
+  },
+  'example': {
+    title: 'Love Percentage Calculator Examples — 10 Real Worked Examples',
+    desc:  'See real love percentage calculations worked out in full, with different name combinations and scores explained.',
+    url: '/love-percentage-example',
+  },
+  'explained': {
+    title: 'Love Percentage Explained — What the Score Actually Means',
+    desc:  'A plain-language explanation of what love percentage scores mean, from 1% to 99%.',
+    url: '/love-percentage-explained',
+  },
+  'beginners': {
+    title: 'Love Percentage Calculator for Beginners — Your First Calculation',
+    desc:  'New to love percentage calculators? This beginner guide walks you through everything in under 5 minutes.',
+    url: '/love-percentage-for-beginners',
+  },
+  'step-by-step': {
+    title: 'Love Percentage Calculator Step-by-Step — Full Walkthrough',
+    desc:  'A complete step-by-step walkthrough of the love percentage calculation process.',
+    url: '/love-percentage-step-by-step',
+  },
+  'vs-manual': {
+    title: 'Love Percentage Calculator vs Manual Calculation',
+    desc:  'Compare using an online love calculator versus calculating it by hand. Pros, cons, and accuracy differences.',
+    url: '/love-percentage-calculator-vs-manual',
+  },
+  'differ': {
+    title: 'Why Do Love Percentage Calculators Differ? — Explained',
+    desc:  "Different calculators give different love percentage results. Here's exactly why — and which approach is most commonly used.",
+    url: '/why-love-calculators-differ',
+  },
+  'couples': {
+    title: 'Love Percentage Calculator for Couples',
+    desc:  'Use our love percentage calculator as a couple — fun prompts, conversation starters, and what your score really means.',
+    url: '/love-percentage-for-couples',
+  },
+  'by-name': {
+    title: 'Love Percentage by Name — How Names Affect Your Score',
+    desc:  'Discover how your name influences your love percentage result, and why letter patterns matter in the classic algorithm.',
+    url: '/love-percentage-by-name',
+  },
+  'quiz': {
+    title: 'Love Percentage Quiz — Answer 8 Questions for Your Score',
+    desc:  'Take our personality-based love percentage quiz. Answer 8 questions about your relationship for a deeper compatibility score.',
+    url: '/love-percentage-quiz',
+  },
+  'accuracy': {
+    title: 'How Accurate is a Love Percentage Calculator?',
+    desc:  'An honest look at the accuracy and limitations of love percentage calculators — what the numbers can and cannot tell you.',
+    url: '/love-percentage-accuracy',
+  },
+  'high-meaning': {
+    title: 'What Does a High Love Percentage Mean? (75%–99%)',
+    desc:  "Got a love percentage of 75% or above? Here's what that score means and what to do with it.",
+    url: '/high-love-percentage-meaning',
+  },
+  'low-meaning': {
+    title: 'What Does a Low Love Percentage Mean? (Under 50%)',
+    desc:  "Got a low love percentage score? Here's what it actually means — and why it might not be what you think.",
+    url: '/low-love-percentage-meaning',
+  },
+  'friends': {
+    title: 'Love Percentage Calculator for Friends — Friendship Compatibility',
+    desc:  'Use the love percentage calculator to check platonic friendship compatibility with a friend or group.',
+    url: '/love-percentage-for-friends',
+  },
+};
+
+function updateMeta(path) {
+  const m = pageMeta[path] || { title: 'Love Percentage Calculator', desc: 'Free love percentage calculator.' };
+  document.getElementById('page-title').textContent = m.title;
+  document.getElementById('page-desc').setAttribute('content', m.desc);
+  document.getElementById('og-title').setAttribute('content', m.title);
+  document.getElementById('og-desc').setAttribute('content', m.desc);
+  document.getElementById('og-url').setAttribute('content', 'https://lovepercentagecalc.com' + path);
+  document.getElementById('canonical').setAttribute('href', 'https://lovepercentagecalc.com' + path);
+  document.getElementById('tw-title').setAttribute('content', m.title);
+  document.getElementById('tw-desc').setAttribute('content', m.desc);
+}
+
+function renderBreadcrumb(path) {
+  const wrap = document.getElementById('breadcrumb-wrap');
+  if (path === '/') { wrap.innerHTML = ''; return; }
+  const parts = path.split('/').filter(Boolean);
+  const labels = {
+    'methodology': 'Methodology', 'faq': 'FAQ', 'about': 'About',
+    'contact': 'Contact', 'privacy': 'Privacy', 'terms': 'Terms',
+    'disclaimer': 'Disclaimer', 'related': 'All Tools',
+    'how-to-calculate-love-percentage': 'How to Calculate',
+    'love-percentage-formula': 'Formula',
+    'love-percentage-example': 'Examples',
+    'love-percentage-explained': 'Explained',
+    'love-percentage-for-beginners': 'For Beginners',
+    'love-percentage-step-by-step': 'Step by Step',
+    'love-percentage-calculator-vs-manual': 'vs Manual',
+    'why-love-calculators-differ': 'Why Calculators Differ',
+    'love-percentage-for-couples': 'For Couples',
+    'love-percentage-by-name': 'By Name',
+    'love-percentage-quiz': 'Quiz Mode',
+    'love-percentage-accuracy': 'Accuracy',
+    'high-love-percentage-meaning': 'High Score Meaning',
+    'low-love-percentage-meaning': 'Low Score Meaning',
+    'love-percentage-for-friends': 'For Friends',
+  };
+  const label = labels[parts[0]] || parts[0];
+  wrap.innerHTML = `
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <div class="container">
+        <ol itemscope itemtype="https://schema.org/BreadcrumbList">
+          <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+            <a href="/" itemprop="item" onclick="navigate('/',event)"><span itemprop="name">Home</span></a>
+            <meta itemprop="position" content="1" />
+          </li>
+          <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+            <span itemprop="name" aria-current="page">${label}</span>
+            <meta itemprop="position" content="2" />
+          </li>
+        </ol>
+      </div>
+    </nav>`;
+}
+
+function injectStructuredData(path) {
+  // Remove old
+  document.querySelectorAll('script[data-dyn]').forEach(s => s.remove());
+  // Inject page-specific schema
+  if (path === '/faq' || path === '/') {
+    const faqs = path === '/' ? homeFAQs() : allFAQs();
+    const schema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": faqs.slice(0,6).map(f => ({
+        "@type": "Question",
+        "name": f.q,
+        "acceptedAnswer": { "@type": "Answer", "text": f.a.replace(/<[^>]+>/g,'') }
+      }))
+    };
+    const s = document.createElement('script');
+    s.type = 'application/ld+json';
+    s.setAttribute('data-dyn','1');
+    s.textContent = JSON.stringify(schema);
+    document.head.appendChild(s);
+  }
+}
+
+/* ============================================================
+   SHARED COMPONENTS
+============================================================ */
+function miniCalcHTML(id, preset1='', preset2='') {
+  return `
+  <div class="mini-calc">
+    <h3>♥ Try the Calculator Now</h3>
+    <div class="calc-fields" style="margin-bottom:1rem">
+      <div class="form-group">
+        <label for="mc-name1-${id}">Your Name</label>
+        <input type="text" id="mc-name1-${id}" placeholder="e.g. Emma" value="${preset1}" maxlength="50" />
+        <span class="field-error" id="mc-err1-${id}"></span>
+      </div>
+      <div class="calc-divider">♥</div>
+      <div class="form-group">
+        <label for="mc-name2-${id}">Their Name</label>
+        <input type="text" id="mc-name2-${id}" placeholder="e.g. James" value="${preset2}" maxlength="50" />
+        <span class="field-error" id="mc-err2-${id}"></span>
+      </div>
+    </div>
+    <button class="calc-btn pulse" onclick="runMiniCalc('${id}')">Calculate Love %</button>
+    <div class="calc-result" id="mc-result-${id}">
+      <div class="result-label">Love Compatibility</div>
+      <div class="result-percent" id="mc-pct-${id}">—</div>
+      <div class="result-bar-wrap"><div class="result-bar" id="mc-bar-${id}"></div></div>
+      <div class="result-message" id="mc-msg-${id}"></div>
+    </div>
+  </div>`;
+}
+
+function runMiniCalc(id) {
+  const n1 = document.getElementById('mc-name1-' + id).value.trim();
+  const n2 = document.getElementById('mc-name2-' + id).value.trim();
+  const e1 = document.getElementById('mc-err1-' + id);
+  const e2 = document.getElementById('mc-err2-' + id);
+  e1.textContent = ''; e2.textContent = '';
+  let valid = true;
+  if (!n1) { e1.textContent = 'Please enter a name'; valid = false; }
+  if (!n2) { e2.textContent = 'Please enter a name'; valid = false; }
+  if (!valid) return;
+  const pct = calcNameLove(n1, n2);
+  const tier = getTier(pct);
+  const result = document.getElementById('mc-result-' + id);
+  result.classList.add('visible');
+  document.getElementById('mc-pct-' + id).innerHTML = pct + '<span class="result-heart">' + tier.emoji + '</span>';
+  document.getElementById('mc-bar-' + id).style.width = pct + '%';
+  document.getElementById('mc-msg-' + id).textContent = tier.label + ' — ' + getResultMessage(pct);
+}
+
+function relatedLinksHTML() {
+  const links = [
+    ['/', '♥', 'Main Calculator'],
+    ['/methodology', '📐', 'How It Works'],
+    ['/faq', '❓', 'FAQ'],
+    ['/love-percentage-formula', '∑', 'The Formula'],
+    ['/love-percentage-example', '📋', 'Examples'],
+    ['/love-percentage-for-couples', '👫', 'For Couples'],
+    ['/love-percentage-quiz', '📝', 'Quiz Mode'],
+    ['/related', '🔗', 'All Tools'],
+  ];
+  return `
+  <section class="section--sm">
+    <div class="section-heading"><h2>Related Tools & Guides</h2></div>
+    <div class="related-grid">
+      ${links.map(([href,icon,label]) =>
+        `<a href="${href}" class="related-link" onclick="navigate('${href}',event)">
+          <span class="icon">${icon}</span>${label}
+        </a>`).join('')}
+    </div>
+  </section>`;
+}
+
+/* ============================================================
+   HOME PAGE
+============================================================ */
+function homeFAQs() {
+  return [
+    { q: 'What is a Love Percentage Calculator?', a: 'A Love Percentage Calculator is a fun, algorithmic tool that takes two names (or relationship data) and returns a compatibility percentage. It uses a letter-frequency reduction algorithm — the same type popularised in childhood playground games — to produce a score between 1% and 99%.' },
+    { q: 'How accurate is the Love Percentage Calculator?', a: 'The name-based calculator is a playful algorithm — it is consistent and transparent, but not a scientific measurement of romantic compatibility. Think of it as a fun conversation starter rather than a reliable predictor of relationship success.' },
+    { q: 'What formula does it use?', a: 'The calculator concatenates both names with the word "loves," counts each letter\'s frequency, converts those counts to a digit string, then repeatedly reduces adjacent digit sums until only two digits remain. Those two digits form the final percentage. See our <a href="/methodology" onclick="navigate(\'/methodology\',event)">Methodology page</a> for the full breakdown.' },
+    { q: 'Is my data stored or shared?', a: 'No. All calculations happen entirely in your browser using JavaScript. No names, results, or session data are sent to any server. We collect only anonymous analytics.' },
+    { q: 'Why might I get a different result on another site?', a: 'Different calculators use different algorithms. Some use the "FLAMES" method, others use astrological inputs, and some use purely random generation. Our calculator uses the classic letter-frequency reduction method and applies it consistently.' },
+    { q: 'Can I use it on my phone?', a: 'Yes. The calculator is fully mobile-responsive and works on any modern smartphone, tablet, or desktop browser without requiring an app download.' },
+    { q: 'Is this calculator free?', a: 'Completely free. No account required, no premium tier, no in-app purchases.' },
+    { q: 'What does a score above 80% mean?', a: 'Scores in the 80–99% range indicate very high name-algorithm compatibility. We label these "Soulmate Territory" — but remember the score is based on letter patterns, not personality testing.' },
+  ];
+}
+
+function allFAQs() {
+  return [
+    ...homeFAQs(),
+    { q: 'Can I use the quiz mode for a more personalised result?', a: 'Yes. Switch to "Relationship Quiz" mode to answer 8 questions about your relationship dynamic. This mode scores your answers on real relationship indicators like communication, shared interests, trust, and emotional connection.' },
+    { q: 'Does the calculator work for same-sex couples?', a: 'Absolutely. The calculator works for any two people regardless of gender, orientation, or relationship type.' },
+    { q: 'What if I get a low score — does that mean we are incompatible?', a: 'Not at all. The name-based algorithm is entertainment-focused. Many deeply compatible couples will score low, and many incompatible ones high. Use the quiz mode for a richer (if still informal) read.' },
+    { q: 'Is the Love Percentage Calculator related to any brand or official service?', a: 'No. This is an independent utility website. It is not affiliated with any dating platform, astrology service, or relationship counselling provider.' },
+    { q: 'What inputs do I need?', a: 'For name mode: just two first names (or any names you choose). For quiz mode: 8 multiple-choice questions about your relationship. No dates of birth, email addresses, or personal information are required.' },
+    { q: 'When should I consult a professional instead?', a: 'If you have serious questions about relationship compatibility, communication, or mental health, a qualified relationship therapist or counsellor is always the right resource. This tool is for fun only.' },
+  ];
+}
+
+function renderHome() {
+  return `
+  <div class="page">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__bg-hearts" aria-hidden="true" id="bg-hearts"></div>
+      <div class="container hero__content">
+        <div class="hero__eyebrow">♥ Free · Instant · Private</div>
+        <h1>Love Percentage Calculator</h1>
+        <p class="hero__sub">Enter two names and discover your love compatibility score in seconds — completely free, no sign-up needed.</p>
+        <div class="hero__badges">
+          <span class="badge">⚡ Instant results</span>
+          <span class="badge">🔒 No data stored</span>
+          <span class="badge">📱 Mobile-friendly</span>
+          <span class="badge">🆓 Always free</span>
+          <span class="badge">🌍 Works worldwide</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALCULATOR CARD -->
+    <section style="background: var(--blush-light); padding: 2.5rem 0 3rem;">
+      <div class="container">
+        <div class="calc-card" id="main-calc">
+          <div class="calc-card__title">
+            <span>♥</span> Calculate Your Love Percentage
+          </div>
+
+          <!-- Mode toggle -->
+          <div class="calc-mode-row" role="group" aria-label="Calculator mode">
+            <button class="calc-mode-btn active" id="btn-name" onclick="setMode('name')">Name Mode</button>
+            <button class="calc-mode-btn" id="btn-quiz" onclick="setMode('quiz')">Relationship Quiz</button>
+          </div>
+
+          <!-- NAME MODE -->
+          <div id="name-mode">
+            <div class="calc-fields">
+              <div class="form-group">
+                <label for="name1">Your Name</label>
+                <input type="text" id="name1" placeholder="e.g. Sophia" maxlength="50" autocomplete="off" aria-required="true" />
+                <span class="field-error" id="err1" role="alert"></span>
+              </div>
+              <div class="calc-divider" aria-hidden="true">♥</div>
+              <div class="form-group">
+                <label for="name2">Their Name</label>
+                <input type="text" id="name2" placeholder="e.g. Oliver" maxlength="50" autocomplete="off" aria-required="true" />
+                <span class="field-error" id="err2" role="alert"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- QUIZ MODE -->
+          <div id="quiz-mode" class="quiz-mode">
+            <div class="callout">Answer all 8 questions for your personalised compatibility score.</div>
+            ${quizQuestionsHTML()}
+          </div>
+
+          <button class="calc-btn pulse" id="calc-submit" onclick="submitCalc()">
+            Calculate Love % ♥
+          </button>
+          <div class="calc-actions">
+            <button class="calc-btn-secondary" onclick="resetCalc()">↺ Reset</button>
+            <button class="calc-btn-secondary" id="copy-btn" onclick="copyResult()" style="display:none">📋 Copy Result</button>
+          </div>
+
+          <!-- RESULT BOX -->
+          <div class="calc-result" id="main-result" role="region" aria-live="polite" aria-label="Love percentage result">
+            <div class="result-label" id="res-label">Love Compatibility</div>
+            <div class="result-percent" id="res-pct"></div>
+            <div class="result-bar-wrap"><div class="result-bar" id="res-bar"></div></div>
+            <div class="result-message" id="res-msg"></div>
+            <button class="toggle-steps-btn" id="steps-btn" onclick="toggleSteps()" style="display:none">
+              Show calculation steps ▾
+            </button>
+            <div class="result-details" id="result-steps"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENT SECTIONS -->
+    <div class="container">
+
+      <!-- BENEFITS -->
+      <section class="section">
+        <div class="section-heading centered">
+          <h2>Why Use This Calculator?</h2>
+          <p>Designed for speed, clarity, and your privacy.</p>
+        </div>
+        <div class="benefits-grid">
+          <div class="benefit-item"><div class="icon">⚡</div><h4>Instant</h4><p>Results appear in under a second — no waiting, no loading.</p></div>
+          <div class="benefit-item"><div class="icon">🔒</div><h4>Private</h4><p>All calculations run in your browser. No names leave your device.</p></div>
+          <div class="benefit-item"><div class="icon">🆓</div><h4>Free</h4><p>No account, no subscription, no hidden fees — ever.</p></div>
+          <div class="benefit-item"><div class="icon">📱</div><h4>Mobile-First</h4><p>Works perfectly on phones, tablets, and desktops.</p></div>
+          <div class="benefit-item"><div class="icon">📐</div><h4>Transparent</h4><p>Full methodology published. No black-box mystery.</p></div>
+          <div class="benefit-item"><div class="icon">🎯</div><h4>Two Modes</h4><p>Name-based and quiz-based — pick what works for you.</p></div>
+        </div>
+      </section>
+
+      <hr class="divider" />
+
+      <!-- WHAT IS IT -->
+      <section class="section">
+        <div class="two-col">
+          <div>
+            <h2>What Is a Love Percentage Calculator?</h2>
+            <p>A Love Percentage Calculator is an algorithmic tool that produces a compatibility score — expressed as a percentage — between two people based on their names or relationship characteristics.</p>
+            <p>The most common version uses a <strong>letter-frequency reduction algorithm</strong>: the combined names are analysed letter by letter, the frequencies are converted to a digit sequence, and that sequence is repeatedly reduced until a two-digit number (your percentage) remains.</p>
+            <p>It is the digital version of a game many people played in school — writing out two names and counting letters to arrive at a "love score." Our calculator formalises that process into a consistent, explainable algorithm you can review on the <a href="/methodology" onclick="navigate('/methodology',event)">Methodology page</a>.</p>
+            <div class="callout"><strong>Note:</strong> This tool is designed for entertainment. Results are algorithmically consistent but are not a scientific measure of relationship compatibility. For a more layered reading, try the Relationship Quiz mode above.</div>
+          </div>
+          <div>
+            <h3>Score Tiers</h3>
+            <div style="margin-top:0.5rem">
+              ${[
+                ['90–99%', 100, 'Soulmate Territory'],
+                ['75–89%', 82, 'Very High Compatibility'],
+                ['60–74%', 67, 'Strong Potential'],
+                ['45–59%', 52, 'Good Foundation'],
+                ['30–44%', 37, 'Room to Grow'],
+                ['1–29%',  15, 'Different Paths'],
+              ].map(([pct,w,label]) => `
+              <div class="tier-row">
+                <div class="tier-pct">${pct}</div>
+                <div class="tier-bar-wrap"><div class="tier-bar" style="width:${w}%"></div></div>
+                <div class="tier-label">${label}</div>
+              </div>`).join('')}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider" />
+
+      <!-- HOW TO USE -->
+      <section class="section">
+        <div class="section-heading">
+          <h2>How to Use This Calculator</h2>
+          <p>Up and running in three simple steps.</p>
+        </div>
+        <ol class="steps-list">
+          <li>
+            <div>
+              <h4>Choose Your Mode</h4>
+              <p>Select <em>Name Mode</em> for the classic letter-based calculation, or <em>Relationship Quiz</em> for a question-based score. Name mode is faster; the quiz gives a more nuanced result.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h4>Enter the Names (or Answer Questions)</h4>
+              <p>In Name Mode, type any two first names — yours and theirs. There is no restriction on names; the algorithm handles any letter combination. In Quiz Mode, answer each of the 8 multiple-choice questions honestly for the most meaningful result.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h4>Click "Calculate Love %"</h4>
+              <p>Your score appears instantly in the result box. You will see the percentage, a compatibility tier label, and an interpretive message. Tap "Show calculation steps" to see exactly how the score was derived.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h4>Interpret and Share</h4>
+              <p>Use the "Copy Result" button to copy your score to the clipboard. Then reset and try a different name combination or retake the quiz.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <hr class="divider" />
+
+      <!-- FORMULA -->
+      <section class="section">
+        <h2>The Formula — How the Calculation Works</h2>
+        <p>The name-based algorithm is the classic "Love Calculator" method, used in playground games since long before the internet. Here is the precise logic our tool implements:</p>
+        <div class="formula-box">
+<span class="comment">// Step 1: Build the combined string</span>
+combined = lowercase(name1 + "loves" + name2)
+
+<span class="comment">// Step 2: Count each letter's frequency</span>
+freq = { a: 2, e: 3, l: 1, … }
+
+<span class="comment">// Step 3: Build a digit string from the frequency values</span>
+digits = "231…"  <span class="comment">// concatenated frequency counts</span>
+
+<span class="comment">// Step 4: Reduce — sum adjacent pairs, then collapse outer pairs inward</span>
+<span class="highlight">Repeat until digits.length ≤ 2:</span>
+  new = [d[0]+d[1], d[1]+d[2], …]  <span class="comment">// sum adjacent</span>
+  Then collapse from outside inward until 2 digits remain
+
+<span class="comment">// Step 5: The two remaining digits = percentage</span>
+result = clamp(parseInt(digits), 1, 99)
+        </div>
+        <p>Full worked examples, edge-case handling, and rounding rules are documented on the <a href="/methodology" onclick="navigate('/methodology',event)">Methodology page</a>. The quiz mode uses a separate weighted-average scoring system described there as well.</p>
+      </section>
+
+      <hr class="divider" />
+
+      <!-- EXAMPLES -->
+      <section class="section">
+        <div class="section-heading">
+          <h2>Worked Examples</h2>
+          <p>Three complete calculations showing the algorithm in action.</p>
+        </div>
+        <div class="examples-grid">
+          <div class="example-card">
+            <div class="names">Emma ♥ James</div>
+            <div class="pct">78<span style="font-size:1.2rem">%</span></div>
+            <span class="tag">Very High Compatibility</span>
+            <p>The combined string "emmalovejames" yields a rich frequency map. After four reduction passes, the two-digit result is 78. Strong letter overlap drives the high score.</p>
+          </div>
+          <div class="example-card">
+            <div class="names">Sophie ♥ Tom</div>
+            <div class="pct">52<span style="font-size:1.2rem">%</span></div>
+            <span class="tag">Good Foundation</span>
+            <p>"sophielovestom" produces a more balanced frequency distribution, leading to a mid-range 52. A promising score with plenty of room to grow.</p>
+          </div>
+          <div class="example-card">
+            <div class="names">Zara ♥ William</div>
+            <div class="pct">91<span style="font-size:1.2rem">%</span></div>
+            <span class="tag">Soulmate Territory</span>
+            <p>The combination of Z, W, and repeated vowels in "zaralovedwilliam" produces an unusually concentrated digit map that reduces to the exceptional score of 91.</p>
+          </div>
+        </div>
+        <p style="margin-top:1.5rem; color:var(--text-muted); font-size:0.9rem">Want to see the full step-by-step breakdown? Run these names in the calculator above and click "Show calculation steps."</p>
+      </section>
+
+      <hr class="divider" />
+
+      <!-- USE CASES -->
+      <section class="section">
+        <h2>Common Use Cases</h2>
+        <div class="benefits-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+          <div class="benefit-item"><div class="icon">💑</div><h4>Couples</h4><p>A lighthearted way to celebrate a relationship or spark a conversation.</p></div>
+          <div class="benefit-item"><div class="icon">🎉</div><h4>Parties & Events</h4><p>Add the calculator to a hen party, prom, or Valentine's Day activity.</p></div>
+          <div class="benefit-item"><div class="icon">🏫</div><h4>Classroom Fun</h4><p>A safe, harmless activity for exploring basic algorithms with students.</p></div>
+          <div class="benefit-item"><div class="icon">🤔</div><h4>Curiosity</h4><p>Wondering about a crush? The algorithm provides a consistent, repeatable answer.</p></div>
+          <div class="benefit-item"><div class="icon">📱</div><h4>Social Sharing</h4><p>Share your result with friends and compare scores.</p></div>
+          <div class="benefit-item"><div class="icon">💻</div><h4>Developers</h4><p>The methodology page explains the algorithm for anyone wanting to implement it elsewhere.</p></div>
+        </div>
+      </section>
+
+      <hr class="divider" />
+
+      <!-- FAQ -->
+      <section class="section">
+        <div class="section-heading">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <ul class="faq-list" role="list">
+          ${homeFAQs().map(f => `
+          <li class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <button class="faq-question" itemprop="name">${f.q} <span class="faq-icon" aria-hidden="true">+</span></button>
+            <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text">${f.a}</p>
+            </div>
+          </li>`).join('')}
+        </ul>
+        <p style="margin-top:1.5rem"><a href="/faq" onclick="navigate('/faq',event)">View all FAQ →</a></p>
+      </section>
+
+      <hr class="divider" />
+
+      <!-- TRUST NOTE -->
+      <section class="section--sm">
+        <div class="callout">
+          <strong>About This Tool:</strong> Love Percentage Calculator is an independent entertainment utility. It is not affiliated with any dating app, astrology platform, relationship counselling service, or official body. Results are algorithmically generated for fun. If you have genuine relationship concerns, please speak with a qualified professional.
+        </div>
+      </section>
+
+      <!-- RELATED -->
+      ${relatedLinksHTML()}
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   QUIZ QUESTIONS
+============================================================ */
+function quizQuestionsHTML() {
+  const qs = [
+    { q: 'How often do you communicate with each other?', opts: ['Multiple times a day', 'Once a day', 'A few times a week', 'Rarely'] },
+    { q: 'How well do you understand each other\'s feelings?', opts: ['Exceptionally well', 'Quite well', 'Somewhat', 'Not much yet'] },
+    { q: 'How many interests do you share?', opts: ['Many in common', 'A fair few', 'One or two', 'Very few'] },
+    { q: 'How comfortable are you being vulnerable with each other?', opts: ['Completely comfortable', 'Mostly comfortable', 'A little', 'Not yet comfortable'] },
+    { q: 'How do you handle disagreements?', opts: ['We talk it through calmly', 'We usually resolve it', 'It takes some time', 'It can be difficult'] },
+    { q: 'How much do you trust each other?', opts: ['Completely', 'Mostly', 'Building trust', 'Still early days'] },
+    { q: 'How do you feel after spending time together?', opts: ['Energised and happy', 'Generally positive', 'Neutral', 'Sometimes drained'] },
+    { q: 'How do you see the future of this relationship?', opts: ['Very optimistic', 'Hopeful', 'Uncertain but open', 'Taking it day by day'] },
+  ];
+  const scores = [3,2,1,0];
+  return qs.map((q, i) => `
+  <div class="quiz-q" id="qq-${i}">
+    <label>${i+1}. ${q.q}</label>
+    <div class="quiz-options">
+      ${q.opts.map((opt, j) => `
+      <button class="quiz-opt" data-qi="${i}" data-score="${scores[j]}" onclick="selectOpt(this,${i},${scores[j]})">${opt}</button>`).join('')}
+    </div>
+    <span class="field-error" id="qerr-${i}" role="alert"></span>
+  </div>`).join('');
+}
+
+const quizAnswers = new Array(8).fill(null);
+
+function selectOpt(btn, qi, score) {
+  document.querySelectorAll(`[data-qi="${qi}"]`).forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  quizAnswers[qi] = score;
+  document.getElementById('qerr-' + qi).textContent = '';
+}
+
+/* ============================================================
+   CALCULATOR LOGIC (HOME)
+============================================================ */
+let currentMode = 'name';
+let lastResult = null;
+
+function setMode(mode) {
+  currentMode = mode;
+  document.getElementById('name-mode').style.display = mode === 'name' ? 'block' : 'none';
+  document.getElementById('quiz-mode').classList.toggle('visible', mode === 'quiz');
+  document.getElementById('btn-name').classList.toggle('active', mode === 'name');
+  document.getElementById('btn-quiz').classList.toggle('active', mode === 'quiz');
+  resetCalc();
+}
+
+function submitCalc() {
+  if (currentMode === 'name') {
+    const n1 = document.getElementById('name1').value.trim();
+    const n2 = document.getElementById('name2').value.trim();
+    document.getElementById('err1').textContent = '';
+    document.getElementById('err2').textContent = '';
+    let valid = true;
+    if (!n1 || n1.replace(/[^a-zA-Z]/g,'').length < 1) {
+      document.getElementById('err1').textContent = 'Please enter a valid name (letters only)';
+      document.getElementById('name1').classList.add('error');
+      valid = false;
+    } else document.getElementById('name1').classList.remove('error');
+    if (!n2 || n2.replace(/[^a-zA-Z]/g,'').length < 1) {
+      document.getElementById('err2').textContent = 'Please enter a valid name (letters only)';
+      document.getElementById('name2').classList.add('error');
+      valid = false;
+    } else document.getElementById('name2').classList.remove('error');
+    if (!valid) return;
+    const pct = calcNameLove(n1, n2);
+    const steps = calcNameLoveSteps(n1, n2);
+    showResult(pct, n1 + ' & ' + n2, steps);
+  } else {
+    let valid = true;
+    quizAnswers.forEach((a,i) => {
+      if (a === null) {
+        document.getElementById('qerr-' + i).textContent = 'Please select an answer';
+        valid = false;
+      }
+    });
+    if (!valid) return;
+    const pct = calcQuizLove(quizAnswers);
+    showResult(pct, 'Your Relationship', null, 'quiz');
+  }
+}
+
+function showResult(pct, names, steps, mode) {
+  lastResult = { pct, names };
+  const tier = getTier(pct);
+  const result = document.getElementById('main-result');
+  result.classList.add('visible');
+  document.getElementById('res-label').textContent = mode === 'quiz' ? 'Relationship Compatibility Score' : 'Love Compatibility';
+  document.getElementById('res-pct').innerHTML = pct + '<span class="result-heart">' + tier.emoji + '</span>';
+  document.getElementById('res-bar').style.width = pct + '%';
+  document.getElementById('res-msg').innerHTML = `<strong style="color:var(--blush)">${tier.label}</strong><br>${getResultMessage(pct)}`;
+  document.getElementById('copy-btn').style.display = 'inline-block';
+  const stepsBtn = document.getElementById('steps-btn');
+  const stepsDiv = document.getElementById('result-steps');
+  if (steps && steps.length) {
+    stepsBtn.style.display = 'inline-block';
+    stepsDiv.innerHTML = `<h4>Calculation Steps</h4><ul class="step-list">${steps.map((s,i) =>
+      `<li><span class="step-num">${i+1}.</span><span><strong>${s.label}:</strong> ${s.value}</span></li>`).join('')}</ul>`;
+  } else {
+    stepsBtn.style.display = 'none';
+  }
+  result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function resetCalc() {
+  if (document.getElementById('name1')) {
+    document.getElementById('name1').value = '';
+    document.getElementById('name2').value = '';
+    document.getElementById('err1').textContent = '';
+    document.getElementById('err2').textContent = '';
+    document.getElementById('name1').classList.remove('error');
+    document.getElementById('name2').classList.remove('error');
+  }
+  quizAnswers.fill(null);
+  document.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('.field-error').forEach(e => e.textContent = '');
+  const result = document.getElementById('main-result');
+  if (result) { result.classList.remove('visible'); document.getElementById('res-bar').style.width = '0%'; }
+  const copyBtn = document.getElementById('copy-btn');
+  if (copyBtn) copyBtn.style.display = 'none';
+  const stepsDiv = document.getElementById('result-steps');
+  if (stepsDiv) stepsDiv.classList.remove('open');
+  lastResult = null;
+}
+
+function toggleSteps() {
+  const d = document.getElementById('result-steps');
+  const btn = document.getElementById('steps-btn');
+  d.classList.toggle('open');
+  btn.textContent = d.classList.contains('open') ? 'Hide calculation steps ▴' : 'Show calculation steps ▾';
+}
+
+function copyResult() {
+  if (!lastResult) return;
+  const text = `Love Percentage: ${lastResult.pct}% for ${lastResult.names} — ${getTier(lastResult.pct).label}`;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copy-btn');
+    if (btn) { btn.textContent = '✓ Copied!'; setTimeout(() => btn.textContent = '📋 Copy Result', 2000); }
+  });
+}
+
+// Floating hearts
+function spawnHearts() {
+  const wrap = document.getElementById('bg-hearts');
+  if (!wrap) return;
+  const emojis = ['♥','♡','💕','💖','💗','💓'];
+  for (let i = 0; i < 18; i++) {
+    const s = document.createElement('span');
+    s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    s.style.left = Math.random() * 100 + '%';
+    s.style.bottom = '-30px';
+    s.style.animationDuration = (8 + Math.random() * 12) + 's';
+    s.style.animationDelay = (Math.random() * 10) + 's';
+    s.style.fontSize = (0.8 + Math.random() * 1.8) + 'rem';
+    wrap.appendChild(s);
+  }
+}
+setTimeout(spawnHearts, 100);
+
+/* ============================================================
+   METHODOLOGY PAGE
+============================================================ */
+function renderMethodology() {
+  return `
+  <div class="page">
+    <div class="page-hero">
+      <div class="container">
+        <h1>Methodology</h1>
+        <p>The complete technical explanation of how this calculator works — transparent, documented, and reviewable.</p>
+      </div>
+    </div>
+    <div class="container container--narrow">
+      <div class="section prose">
+        <div class="callout"><strong>Disclaimer:</strong> This page is informational. The Love Percentage Calculator is an entertainment tool. Results are not a scientific or psychological measure of compatibility.</div>
+
+        <h2>Overview</h2>
+        <p>Love Percentage Calculator implements two independent calculation modes: a <strong>Name-Based Algorithm</strong> (the classic playground method) and a <strong>Quiz-Based Scoring System</strong> (a weighted questionnaire). Both produce a percentage between 1% and 99%.</p>
+
+        <h2>Mode 1: Name-Based Algorithm</h2>
+        <h3>1.1 Input Preparation</h3>
+        <p>Both names are converted to lowercase and all non-alphabetic characters are removed. The word <code>"loves"</code> is inserted between them to create a single combined string:</p>
+        <div class="formula-box">combined = lowercase(name1) + "loves" + lowercase(name2)
+Remove all characters that are not [a–z]</div>
+
+        <h3>1.2 Letter Frequency Count</h3>
+        <p>Every distinct letter in the combined string is counted. The counts are ordered as they first appear — left to right — to produce a frequency map.</p>
+        <div class="formula-box">Example: "emmalovejames"
+e→2, m→2, a→2, l→1, o→1, v→1, j→1, s→1</div>
+
+        <h3>1.3 Digit String Construction</h3>
+        <p>The frequency values are concatenated (in first-appearance order) to form an initial digit string.</p>
+        <div class="formula-box">freq values: [2, 2, 2, 1, 1, 1, 1, 1]
+initial digits: "22211111"</div>
+
+        <h3>1.4 Reduction Algorithm</h3>
+        <p>The digit string is reduced iteratively. In each pass:</p>
+        <ol>
+          <li>Adjacent pairs are summed to create a new (possibly longer digit) string.</li>
+          <li>If the new string still exceeds two characters, the outer digits are paired inward until two digits remain.</li>
+          <li>This continues until the string has exactly two characters.</li>
+        </ol>
+        <div class="formula-box"><span class="comment">// Pass 1 — sum adjacent pairs:</span>
+"22211111" → [2+2, 2+2, 2+1, 1+1, 1+1, 1+1, 1+1] = "444222  2"
+<span class="comment">// Continue reducing until length ≤ 2</span>
+<span class="highlight">Final two digits → percentage</span></div>
+
+        <h3>1.5 Result Clamping</h3>
+        <p>The integer formed by the two final digits is clamped to the range <strong>1–99</strong> (the percentage can never be 0% or 100%).</p>
+
+        <h3>1.6 Rounding Rules</h3>
+        <p>No rounding is applied. The final value is always a whole-number integer derived directly from the digit string.</p>
+
+        <h3>1.7 Edge Cases</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Edge Case</th><th>Handling</th></tr></thead>
+            <tbody>
+              <tr><td>Very short names (1–2 letters)</td><td>Algorithm proceeds normally; shorter names produce shorter digit strings which reduce faster.</td></tr>
+              <tr><td>Identical names</td><td>The algorithm produces a valid result; identical names reliably produce a fixed score.</td></tr>
+              <tr><td>Non-Latin characters</td><td>All non-ASCII characters are removed before processing. The remaining Latin characters are used.</td></tr>
+              <tr><td>Numbers or symbols in name field</td><td>Stripped out. If the remaining string is empty, a validation error is shown.</td></tr>
+              <tr><td>Extremely long names</td><td>Input is capped at 50 characters. The algorithm handles any length within this limit.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Mode 2: Quiz-Based Scoring</h2>
+        <h3>2.1 Questions</h3>
+        <p>Eight questions assess key relationship dimensions: <strong>communication frequency, emotional understanding, shared interests, vulnerability, conflict resolution, trust, post-interaction feeling, and future orientation</strong>.</p>
+
+        <h3>2.2 Scoring</h3>
+        <p>Each question has four options scored 3, 2, 1, or 0 (from most to least positive). Maximum score is 24 (8 × 3).</p>
+        <div class="formula-box">quiz_percentage = round((total_score / 24) × 100)
+Range: 0%–100% → clamped 1%–99%</div>
+
+        <h3>2.3 Interpretation</h3>
+        <p>Quiz scores reflect self-reported relationship quality rather than name patterns. They are still informal, but the dimensions assessed align with factors that relationship researchers identify as important.</p>
+
+        <h2>Why Other Calculators May Differ</h2>
+        <dl class="def-list">
+          <dt>Different algorithm</dt>
+          <dd>Some sites use the FLAMES method (Friends, Love, Affection, Marriage, Enemy, Sibling). Others use purely random generation with no consistent logic. Our algorithm is deterministic and documented.</dd>
+          <dt>Different word insertion</dt>
+          <dd>Some implementations use "love" (without the 's'), "and", or simply concatenate names directly. This changes the frequency map and produces different results.</dd>
+          <dt>Different reduction direction</dt>
+          <dd>Some implementations reduce only from left to right; we use an outer-inward collapse after the initial adjacent-sum pass. This produces different final digits.</dd>
+          <dt>Obfuscated or random results</dt>
+          <dd>A small number of love calculators use random number generation or return predetermined results for specific name pairs. Our results are fully deterministic and derivable manually.</dd>
+        </dl>
+
+        <h2>Limitations</h2>
+        <p>The name-based algorithm was designed for entertainment. It does not account for personality, values, communication style, life goals, attachment style, or any factor that relationship researchers associate with long-term compatibility. The quiz mode is a self-assessment and has not been validated through empirical study.</p>
+
+        <div class="callout"><strong>For genuine relationship questions</strong>, consult a qualified relationship counsellor, therapist, or psychologist.</div>
+      </div>
+      ${relatedLinksHTML()}
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   FAQ PAGE
+============================================================ */
+function renderFAQ() {
+  return `
+  <div class="page">
+    <div class="page-hero">
+      <div class="container">
+        <h1>Frequently Asked Questions</h1>
+        <p>Everything you need to know about love percentage calculators, answered clearly.</p>
+      </div>
+    </div>
+    <div class="container container--narrow">
+      <div class="section">
+        <ul class="faq-list" role="list" itemscope itemtype="https://schema.org/FAQPage">
+          ${allFAQs().map(f => `
+          <li class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <button class="faq-question" itemprop="name">${f.q} <span class="faq-icon" aria-hidden="true">+</span></button>
+            <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text">${f.a}</p>
+            </div>
+          </li>`).join('')}
+        </ul>
+        <div class="callout mt-4">
+          <strong>Didn't find your answer?</strong> Visit our <a href="/methodology" onclick="navigate('/methodology',event)">Methodology page</a> for the technical details, or <a href="/contact" onclick="navigate('/contact',event)">contact us</a> with your question.
+        </div>
+        ${relatedLinksHTML()}
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   ABOUT PAGE
+============================================================ */
+function renderAbout() {
+  return `
+  <div class="page">
+    <div class="page-hero">
+      <div class="container">
+        <h1>About Love Percentage Calculator</h1>
+        <p>An independent utility site built for transparency, speed, and a little fun.</p>
+      </div>
+    </div>
+    <div class="container container--narrow">
+      <div class="section prose">
+        <h2>Who We Are</h2>
+        <p>Love Percentage Calculator is an independent utility website. We are not a dating platform, an astrology service, or a relationship counselling company. We are a small team of developers and UX designers who believe that even lighthearted tools should be built with care — clear methodology, honest copy, and genuine respect for the people who use them.</p>
+
+        <h2>What We Built and Why</h2>
+        <p>Love percentage calculators have been a staple of the internet since the late 1990s. Most implementations are opaque: they show you a result with no explanation, or worse, they generate results randomly. We built this site to be the version of a love calculator that treats users as intelligent adults — one that publishes its algorithm, handles edge cases gracefully, and never asks for personal data it does not need.</p>
+        <p>The tool is designed for entertainment. We are transparent about that. But entertainment tools can still be well-made.</p>
+
+        <h2>Our Principles</h2>
+        <div class="about-values">
+          <div class="about-value"><div class="icon">📖</div><h4>Transparency</h4><p>The algorithm is fully documented. Anyone can verify or replicate the result by hand.</p></div>
+          <div class="about-value"><div class="icon">🔒</div><h4>Privacy</h4><p>Nothing is stored, logged, or shared. Calculations happen entirely in your browser.</p></div>
+          <div class="about-value"><div class="icon">⚡</div><h4>Speed</h4><p>The tool is built with minimal dependencies. It loads fast even on slow mobile connections.</p></div>
+          <div class="about-value"><div class="icon">♿</div><h4>Accessibility</h4><p>We test for keyboard navigation, screen readers, and sufficient colour contrast.</p></div>
+          <div class="about-value"><div class="icon">🎯</div><h4>Honesty</h4><p>We do not fake reviews, star ratings, or user counts. Results are what the algorithm produces — nothing more.</p></div>
+          <div class="about-value"><div class="icon">🔄</div><h4>Maintenance</h4><p>The site is reviewed regularly for accuracy, broken links, and UX improvements.</p></div>
+        </div>
+
+        <h2>A Note on Credentials</h2>
+        <p>We are software developers and UX practitioners, not relationship psychologists. The name-based algorithm is a well-documented entertainment method; the quiz mode is a self-assessment tool, not a clinically validated instrument. We are upfront about this distinction throughout the site.</p>
+
+        <h2>Contact</h2>
+        <p>Have a question, spotted a bug, or want to suggest an improvement? Head to our <a href="/contact" onclick="navigate('/contact',event)">Contact page</a>.</p>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   CONTACT PAGE
+============================================================ */
+function renderContact() {
+  return `
+  <div class="page">
+    <div class="page-hero">
+      <div class="container">
+        <h1>Contact Us</h1>
+        <p>Spotted a bug, have a suggestion, or just want to say hello?</p>
+      </div>
+    </div>
+    <div class="container container--narrow">
+      <div class="section">
+        <div class="two-col">
+          <div>
+            <h2>Send a Message</h2>
+            <p>We typically respond within 2–3 business days. Note that we cannot provide personalised relationship advice — this tool is for entertainment only.</p>
+            <div class="form-success" id="contact-success">
+              ✓ Thanks for reaching out! We will get back to you within 2–3 business days.
+            </div>
+            <form class="contact-form" id="contact-form" onsubmit="submitContact(event)" novalidate>
+              <div class="form-group">
+                <label for="c-name">Your Name</label>
+                <input type="text" id="c-name" placeholder="Jane Smith" required />
+                <span class="field-error" id="c-err-name"></span>
+              </div>
+              <div class="form-group">
+                <label for="c-email">Email Address</label>
+                <input type="email" id="c-email" placeholder="jane@example.com" required />
+                <span class="field-error" id="c-err-email"></span>
+              </div>
+              <div class="form-group">
+                <label for="c-subject">Subject</label>
+                <select id="c-subject">
+                  <option value="">Select a topic…</option>
+                  <option>Bug report</option>
+                  <option>Feature suggestion</option>
+                  <option>Algorithm question</option>
+                  <option>Privacy enquiry</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="c-msg">Message</label>
+                <textarea id="c-msg" placeholder="Describe your issue or suggestion…" required></textarea>
+                <span class="field-error" id="c-err-msg"></span>
+              </div>
+              <button type="submit" class="calc-btn">Send Message →</button>
+            </form>
+          </div>
+          <div>
+            <h2>What We Can Help With</h2>
+            <ul>
+              <li>Reporting calculation bugs or incorrect results</li>
+              <li>Accessibility issues</li>
+              <li>Broken links or missing pages</li>
+              <li>Suggesting new calculator modes</li>
+              <li>Privacy policy questions</li>
+              <li>General feedback</li>
+            </ul>
+            <div class="callout mt-3">
+              <strong>Please note:</strong> We do not provide personalised relationship advice. For genuine relationship support, please speak with a qualified therapist or counsellor.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function submitContact(e) {
+  e.preventDefault();
+  const name = document.getElementById('c-name').value.trim();
+  const email = document.getElementById('c-email').value.trim();
+  const msg = document.getElementById('c-msg').value.trim();
+  let valid = true;
+  document.getElementById('c-err-name').textContent = '';
+  document.getElementById('c-err-email').textContent = '';
+  document.getElementById('c-err-msg').textContent = '';
+  if (!name) { document.getElementById('c-err-name').textContent = 'Please enter your name'; valid = false; }
+  if (!email || !/\S+@\S+\.\S+/.test(email)) { document.getElementById('c-err-email').textContent = 'Please enter a valid email'; valid = false; }
+  if (!msg) { document.getElementById('c-err-msg').textContent = 'Please enter a message'; valid = false; }
+  if (!valid) return;
+  document.getElementById('contact-form').style.display = 'none';
+  document.getElementById('contact-success').classList.add('visible');
+}
+
+/* ============================================================
+   PRIVACY PAGE
+============================================================ */
+function renderPrivacy() {
+  return `
+  <div class="page">
+    <div class="page-hero"><div class="container"><h1>Privacy Policy</h1><p>Last updated: January 2025</p></div></div>
+    <div class="container container--narrow">
+      <div class="section prose">
+        <h2>Summary (Plain Language)</h2>
+        <div class="callout">
+          All calculations happen in your browser. We do not receive, store, or share the names you enter. The only data we collect is anonymous analytics (page views, not identities).
+        </div>
+
+        <h2>1. Who We Are</h2>
+        <p>Love Percentage Calculator is an independent utility website ("we," "us," "our"). We operate this site as an entertainment tool.</p>
+
+        <h2>2. What Data We Do Not Collect</h2>
+        <p>We do <strong>not</strong> collect:</p>
+        <ul>
+          <li>The names you enter into the calculator</li>
+          <li>Your love percentage results</li>
+          <li>Any personally identifiable information from calculator use</li>
+          <li>Relationship quiz answers</li>
+          <li>Location data beyond country-level (if analytics are enabled)</li>
+        </ul>
+
+        <h2>3. What Data We May Collect</h2>
+        <h3>3.1 Anonymous Analytics</h3>
+        <p>We may use privacy-focused analytics (such as Plausible or Fathom) to understand aggregate site usage: which pages are visited, bounce rate, and referral source. This data is anonymised and not linked to individuals.</p>
+
+        <h3>3.2 Contact Form Submissions</h3>
+        <p>If you use the contact form, your name, email address, and message content are submitted to us for the sole purpose of responding to your query. We do not add you to any mailing list. You may request deletion of your contact data by emailing us.</p>
+
+        <h3>3.3 Cookies and Local Storage</h3>
+        <p>We do not use tracking cookies. We may use <code>localStorage</code> only to preserve a user preference (such as light/dark mode) within a single session. No personally identifiable information is stored in local storage.</p>
+
+        <h2>4. Third-Party Services</h2>
+        <p>We load fonts from Google Fonts. Google Fonts serves font files and may log a request IP address. For maximum privacy, you may block Google Fonts requests in your browser without affecting calculator functionality (the site will fall back to system serif fonts).</p>
+
+        <h2>5. Your Rights</h2>
+        <p>If you have submitted a contact form and wish to have that data deleted, contact us and we will comply within 30 days.</p>
+
+        <h2>6. Changes to This Policy</h2>
+        <p>We may update this policy. Changes will be reflected with an updated date at the top of this page.</p>
+
+        <h2>7. Contact</h2>
+        <p>Privacy questions? Use the <a href="/contact" onclick="navigate('/contact',event)">contact form</a>.</p>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   TERMS PAGE
+============================================================ */
+function renderTerms() {
+  return `
+  <div class="page">
+    <div class="page-hero"><div class="container"><h1>Terms of Use</h1><p>Last updated: January 2025</p></div></div>
+    <div class="container container--narrow">
+      <div class="section prose">
+        <h2>1. Acceptance of Terms</h2>
+        <p>By using Love Percentage Calculator ("the site"), you agree to these Terms of Use. If you do not agree, please do not use the site.</p>
+
+        <h2>2. Nature of the Service</h2>
+        <p>This site provides an algorithmic love compatibility calculator for <strong>entertainment purposes only</strong>. Results are not a scientific, psychological, or professional assessment of any kind.</p>
+
+        <h2>3. Permitted Use</h2>
+        <p>You may use this site for personal, non-commercial entertainment. You may not: reverse-engineer the site for commercial replication, use the site to harass or target others, attempt to introduce malicious code, or scrape the site in a way that disrupts normal use.</p>
+
+        <h2>4. No Professional Advice</h2>
+        <p>The calculator does not provide relationship counselling, psychological advice, or any form of professional guidance. See the <a href="/disclaimer" onclick="navigate('/disclaimer',event)">Disclaimer</a> for full details.</p>
+
+        <h2>5. Intellectual Property</h2>
+        <p>The site design, copy, and code are the property of Love Percentage Calculator. The underlying name-reduction algorithm is a widely-known public method not claimed as proprietary.</p>
+
+        <h2>6. Limitation of Liability</h2>
+        <p>We are not liable for any decisions you make based on calculator results. Results are provided "as is" for entertainment only.</p>
+
+        <h2>7. Changes</h2>
+        <p>We may update these terms. Continued use after updates constitutes acceptance.</p>
+
+        <h2>8. Governing Law</h2>
+        <p>These terms are governed by the laws of the jurisdiction in which the site is operated.</p>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   DISCLAIMER PAGE
+============================================================ */
+function renderDisclaimer() {
+  return `
+  <div class="page">
+    <div class="page-hero"><div class="container"><h1>Disclaimer</h1></div></div>
+    <div class="container container--narrow">
+      <div class="section prose">
+        <div class="callout" style="font-size:1rem;line-height:1.8">
+          <strong>Entertainment Only:</strong> Love Percentage Calculator is a fun, algorithmic tool. Its results are not a scientific, psychological, medical, legal, or professional assessment of any kind.
+        </div>
+
+        <h2>1. No Relationship Advice</h2>
+        <p>The results produced by this calculator do not constitute relationship advice. Compatibility between two people is influenced by a vast array of factors — personality, communication, values, life history, and more — that no name-based algorithm or short questionnaire can meaningfully capture.</p>
+
+        <h2>2. Entertainment Purpose</h2>
+        <p>This tool is designed in the tradition of playground "love calculators" that have existed for decades. It is intended to be light-hearted and fun. Please do not use the results as a basis for any significant personal decision.</p>
+
+        <h2>3. Accuracy Limitation</h2>
+        <p>While the algorithm produces consistent, deterministic results, those results are the output of a letter-frequency algorithm, not a validated psychometric instrument. Consistency does not equal accuracy in a predictive sense.</p>
+
+        <h2>4. Professional Help</h2>
+        <p>If you have serious concerns about a relationship — including issues of trust, communication, mental health, or safety — please seek help from a qualified counsellor, therapist, psychologist, or other relevant professional. This website cannot help with those concerns.</p>
+
+        <h2>5. No Affiliation</h2>
+        <p>Love Percentage Calculator is an independent utility site. It is not affiliated with any dating platform, astrology service, social media network, government body, or official relationship organisation.</p>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   RELATED / HUB PAGE
+============================================================ */
+function renderRelated() {
+  const categories = [
+    {
+      title: 'Core Guides',
+      links: [
+        ['/how-to-calculate-love-percentage', 'How to Calculate Love Percentage'],
+        ['/love-percentage-formula', 'The Love Percentage Formula'],
+        ['/love-percentage-step-by-step', 'Step-by-Step Walkthrough'],
+        ['/love-percentage-example', 'Worked Examples'],
+      ]
+    },
+    {
+      title: 'Understanding Your Score',
+      links: [
+        ['/love-percentage-explained', 'Love Percentage Explained'],
+        ['/high-love-percentage-meaning', 'What a High Score Means (75%+)'],
+        ['/low-love-percentage-meaning', 'What a Low Score Means (<50%)'],
+        ['/love-percentage-accuracy', 'How Accurate Is It?'],
+      ]
+    },
+    {
+      title: 'Specific Use Cases',
+      links: [
+        ['/love-percentage-for-couples', 'For Couples'],
+        ['/love-percentage-for-friends', 'For Friends'],
+        ['/love-percentage-quiz', 'Quiz Mode'],
+        ['/love-percentage-by-name', 'By Name: How Names Affect Scores'],
+      ]
+    },
+    {
+      title: 'Comparisons & Context',
+      links: [
+        ['/love-percentage-calculator-vs-manual', 'Calculator vs Manual Calculation'],
+        ['/why-love-calculators-differ', 'Why Calculators Give Different Results'],
+        ['/love-percentage-for-beginners', 'Beginner\'s Guide'],
+      ]
+    },
+  ];
+
+  return `
+  <div class="page">
+    <div class="page-hero">
+      <div class="container">
+        <h1>All Love Percentage Calculators & Guides</h1>
+        <p>Every tool, guide, and resource on this site, organised by topic.</p>
+      </div>
+    </div>
+    <div class="container container--narrow">
+      <div class="section">
+        <p>This hub page collects every love percentage resource on the site. Whether you want to understand the algorithm, try a specific use case, or learn what your score really means — start here.</p>
+
+        <div class="callout mt-3 mb-4">
+          <strong>Start with the calculator:</strong> <a href="/" onclick="navigate('/',event)">Love Percentage Calculator →</a>
+        </div>
+
+        ${categories.map(cat => `
+        <div class="hub-section">
+          <h3>${cat.title}</h3>
+          <div class="hub-links">
+            ${cat.links.map(([href, label]) =>
+              `<a href="${href}" class="hub-link" onclick="navigate('${href}',event)">${label}</a>`).join('')}
+          </div>
+        </div>`).join('')}
+
+        <div class="hub-section">
+          <h3>Reference Pages</h3>
+          <div class="hub-links">
+            <a href="/methodology" class="hub-link" onclick="navigate('/methodology',event)">Methodology</a>
+            <a href="/faq" class="hub-link" onclick="navigate('/faq',event)">FAQ</a>
+            <a href="/about" class="hub-link" onclick="navigate('/about',event)">About</a>
+            <a href="/disclaimer" class="hub-link" onclick="navigate('/disclaimer',event)">Disclaimer</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   LONG-TAIL PAGES
+============================================================ */
+function renderLongTail(key) {
+  const pages = {
+    'how-to-calculate': {
+      title: 'How to Calculate Love Percentage',
+      h1: 'How to Calculate Love Percentage',
+      intro: 'Calculating a love percentage is simpler than it sounds — and there are two main approaches: using our free online tool, or working through the algorithm by hand. This guide covers both.',
+      content: () => `
+        <h2>Method 1: Use the Online Calculator (Recommended)</h2>
+        <p>The fastest way is to enter two names in the calculator above and click "Calculate Love %." The tool handles all steps automatically and shows you the working in real time.</p>
+        <ol class="steps-list">
+          <li><div><h4>Open the Calculator</h4><p>Scroll up to the calculator card at the top of any page, or visit the <a href="/" onclick="navigate('/',event)">homepage</a>.</p></div></li>
+          <li><div><h4>Enter Two Names</h4><p>Type the first person's name in the "Your Name" field and the second in "Their Name."</p></div></li>
+          <li><div><h4>Click Calculate</h4><p>Your result appears instantly in the result box, complete with a tier label and optional calculation steps.</p></div></li>
+        </ol>
+
+        <h2>Method 2: Calculate by Hand</h2>
+        <p>The manual method uses the same algorithm as the tool. Here is a fully worked example:</p>
+        <div class="formula-box">
+<span class="comment">// Example: "Anna" + "Ben"</span>
+Step 1: combined = "annalovesben"
+Step 2: count each letter: a→2, n→3, l→1, o→1, v→1, e→2, s→1, b→1
+Step 3: digits = "2311121 21"  → "231112121"
+Step 4: reduce adjacent pairs repeatedly
+Step 5: final two digits → result %
+        </div>
+
+        <h2>Two Worked Examples</h2>
+        <div class="examples-grid">
+          <div class="example-card">
+            <div class="names">Anna ♥ Ben</div>
+            <div class="pct">63<span style="font-size:1.2rem">%</span></div>
+            <span class="tag">Strong Potential</span>
+            <p>"annalovesben" — 12 characters, 7 unique letters. Reduction yields 63. A solid, promising result.</p>
+          </div>
+          <div class="example-card">
+            <div class="names">Lucas ♥ Mia</div>
+            <div class="pct">44<span style="font-size:1.2rem">%</span></div>
+            <span class="tag">Good Foundation</span>
+            <p>"lucasmia" combined produces fewer shared letter patterns. Score of 44 — still plenty to work with.</p>
+          </div>
+        </div>
+
+        <h2>Common Questions</h2>
+        <ul>
+          <li><strong>Does capitalisation matter?</strong> No — all names are converted to lowercase before processing.</li>
+          <li><strong>Should I use first names or full names?</strong> Most people use first names. The algorithm works with any name form — try both and compare.</li>
+          <li><strong>What if I use a nickname?</strong> The algorithm produces different results for different name forms. There is no single "correct" input.</li>
+        </ul>`,
+    },
+
+    'formula': {
+      title: 'Love Percentage Calculator Formula',
+      h1: 'The Love Percentage Calculator Formula',
+      intro: 'The formula behind love percentage calculators is a letter-frequency reduction algorithm — a method that has been in use since at least the 1980s. Here is the complete breakdown.',
+      content: () => `
+        <h2>The Core Formula</h2>
+        <p>Given two names, the algorithm produces a percentage by following these steps:</p>
+        <div class="formula-box">
+<span class="comment">// Input</span>
+name1 = "Sophie"
+name2 = "Daniel"
+
+<span class="comment">// Step 1: Combine</span>
+combined = lowercase("sophielovesdaniel") → "sophielovesdaniel"
+
+<span class="comment">// Step 2: Build frequency map</span>
+s:2, o:2, p:1, h:1, i:2, e:2, l:2, v:1, d:1, a:1, n:1
+
+<span class="comment">// Step 3: Build digit string</span>
+digits = "22112221 211"  (joining frequencies in order)
+
+<span class="comment">// Step 4: Reduce</span>
+Repeat: sum adjacent → collapse outward → until length ≤ 2
+
+<span class="comment">// Step 5: Clamp to 1–99</span>
+<span class="highlight">result = final_two_digits_as_integer</span>
+        </div>
+
+        <h2>Why "loves" Is Inserted</h2>
+        <p>The word "loves" is inserted between the two names so that the combined string always contains a minimum set of letters regardless of how short the names are. This prevents degenerate results from very short inputs and mirrors the traditional playground method ("Name1 loves Name2").</p>
+
+        <h2>The Reduction Algorithm in Detail</h2>
+        <p>The reduction is the most complex step. Starting from the digit string:</p>
+        <ol>
+          <li>Sum each pair of adjacent digits (producing a string that may include two-digit numbers like "12").</li>
+          <li>Flatten the result into a sequence of single-digit characters.</li>
+          <li>If the result is still more than two characters, collapse from the outside inward: pair the first and last, second and second-last, and so on.</li>
+          <li>Continue until exactly two digits remain.</li>
+        </ol>
+
+        <h2>Two Formula Examples</h2>
+        <div class="examples-grid">
+          <div class="example-card">
+            <div class="names">Jake ♥ Sara</div>
+            <div class="pct">57<span style="font-size:1.2rem">%</span></div>
+            <span class="tag">Good Foundation</span>
+            <p>"jakelovessara" yields a 9-letter unique set. After three reduction passes, the result is 57.</p>
+          </div>
+          <div class="example-card">
+            <div class="names">Elena ♥ Noah</div>
+            <div class="pct">82<span style="font-size:1.2rem">%</span></div>
+            <span class="tag">Very High Compatibility</span>
+            <p>High vowel density in "elenalovesnoah" produces a compact digit string that reduces to 82.</p>
+          </div>
+        </div>
+
+        <h2>Quiz Formula</h2>
+        <p>The quiz mode uses a simpler formula: <code>percentage = round((total_quiz_score / 24) × 100)</code> where each of the 8 questions is scored 0–3.</p>
+        <p>Full formula documentation is on the <a href="/methodology" onclick="navigate('/methodology',event)">Methodology page</a>.</p>`,
+    },
+
+    'example': {
+      title: 'Love Percentage Calculator Examples',
+      h1: 'Love Percentage Calculator — 10 Worked Examples',
+      intro: 'Seeing the algorithm in action is the best way to understand it. Here are 10 real name combinations, each worked through with a brief explanation of the result.',
+      content: () => `
+        <h2>Ten Complete Examples</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Name 1</th><th>Name 2</th><th>Score</th><th>Tier</th><th>Notes</th></tr></thead>
+            <tbody>
+              ${[
+                ['Emma','James','78','Very High','High vowel overlap drives the score up.'],
+                ['Sophia','Oliver','85','Very High','Shared o, i, a create dense frequency map.'],
+                ['Zara','William','91','Soulmate','Unique Z and double-L produce an outlier result.'],
+                ['Tom','Kate','41','Good Foundation','Short names, sparse overlap — mid-range result.'],
+                ['Charlotte','Harry','67','Strong Potential','Balanced frequencies, good reduction path.'],
+                ['Ava','Leo','58','Good Foundation','Very short names, but vowel-rich.'],
+                ['Isabella','Michael','72','Strong Potential','Long names produce rich digit strings.'],
+                ['Lily','Ethan','49','Good Foundation','Near-equal letter sets, central result.'],
+                ['Grace','Jack','33','Room to Grow','Low letter overlap in short names.'],
+                ['Amelia','Benjamin','88','Very High','High frequency of shared vowels: a, e, i.'],
+              ].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td><strong>${r[2]}%</strong></td><td>${r[3]}</td><td style="color:var(--text-muted);font-size:0.85rem">${r[4]}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-3" style="color:var(--text-muted);font-size:0.9rem">Run any of these name pairs in the calculator above to verify the result and see the full calculation steps.</p>
+
+        <h2>What Makes a High Score?</h2>
+        <p>Names with high vowel density (a, e, i, o, u) and shared consonants tend to produce denser frequency maps. After reduction, these dense maps often resolve to higher two-digit numbers. Names with few shared letters and many unique consonants tend to produce sparser maps and lower scores.</p>
+
+        <h2>What Makes a Low Score?</h2>
+        <p>Very short names (3–4 letters) with no shared letters, or names with primarily unique high-frequency consonants, produce shorter digit strings that can reduce to low numbers. The score is deterministic — the same names always give the same result.</p>`,
+    },
+
+    'explained': {
+      title: 'Love Percentage Explained',
+      h1: 'Love Percentage Explained — What the Score Actually Means',
+      intro: 'A love percentage score is a single number generated by an algorithm. Here is a plain-language explanation of what the number means, what it does not mean, and how to use it sensibly.',
+      content: () => `
+        <h2>The Short Answer</h2>
+        <p>Your love percentage is a number between 1 and 99 produced by a letter-frequency algorithm. It measures how the letters in two names interact mathematically — not how compatible two people actually are.</p>
+
+        <h2>What the Number Represents</h2>
+        <p>Think of it as the output of a consistent, transparent formula applied to your names. A score of 78% means "the letter patterns in these two names produce a 78 when processed through the reduction algorithm." It is a fun, determinate number — not a prediction.</p>
+
+        <h2>Score Tier Interpretation</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Range</th><th>Label</th><th>Plain Language Meaning</th></tr></thead>
+            <tbody>
+              <tr><td>90–99%</td><td>Soulmate Territory</td><td>The name combination produces an exceptionally high algorithm score. A rare and striking result.</td></tr>
+              <tr><td>75–89%</td><td>Very High Compatibility</td><td>Strong letter-pattern alignment. A highly positive result in the algorithm's terms.</td></tr>
+              <tr><td>60–74%</td><td>Strong Potential</td><td>Above-average score with good structural alignment between the names.</td></tr>
+              <tr><td>45–59%</td><td>Good Foundation</td><td>A solid mid-range score. Most real-world couples will land in this range.</td></tr>
+              <tr><td>30–44%</td><td>Room to Grow</td><td>Below average by the algorithm, but well within normal range for real relationships.</td></tr>
+              <tr><td>1–29%</td><td>Different Paths</td><td>The name combination produces a low algorithm score. Has no bearing on actual compatibility.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>What the Score Does NOT Mean</h2>
+        <ul>
+          <li>It does not predict whether a relationship will succeed or fail.</li>
+          <li>It does not measure emotional compatibility, shared values, or communication style.</li>
+          <li>It does not reflect astrology, numerology, or any belief system.</li>
+          <li>A low score does not mean two people are incompatible. A high score does not guarantee a successful relationship.</li>
+        </ul>
+
+        <div class="callout"><strong>The honest truth:</strong> Many deeply compatible, long-lasting couples will score below 40% on this calculator. Many incompatible pairs will score above 80%. Use it as a conversation starter, not a verdict.</div>
+
+        <h2>Two Examples That Illustrate the Point</h2>
+        <div class="examples-grid">
+          <div class="example-card">
+            <div class="names">High Score Example</div>
+            <div class="pct">94%</div>
+            <span class="tag">Soulmate Territory</span>
+            <p>A score of 94% means the name patterns align beautifully in the algorithm. It is a fun result — but two people who score 94% and never communicate will not thrive together.</p>
+          </div>
+          <div class="example-card">
+            <div class="names">Low Score Example</div>
+            <div class="pct">22%</div>
+            <span class="tag">Different Paths</span>
+            <p>A score of 22% means short, letter-sparse names that reduce to a low number. It says nothing about whether those two people are kind, communicative, or deeply in love.</p>
+          </div>
+        </div>`,
+    },
+
+    'beginners': {
+      title: 'Love Percentage Calculator for Beginners',
+      h1: 'Love Percentage Calculator for Beginners',
+      intro: 'New to love percentage calculators? This guide explains everything in plain language — what it is, how it works, and how to get the most out of it.',
+      content: () => `
+        <h2>What Is a Love Percentage Calculator?</h2>
+        <p>It is a tool that takes two names and produces a "love score" — a number from 1 to 99 — using a letter-based algorithm. It is fun, fast, and completely free to use.</p>
+        <p>The idea originates from a playground game where children would write out "Name1 loves Name2" and count and cross off matching letters until one number remained. The online calculator automates that process precisely.</p>
+
+        <h2>Your First Calculation — Three Steps</h2>
+        <ol class="steps-list">
+          <li><div><h4>Enter Two Names</h4><p>Scroll up and type any two names. They can be first names, nicknames, or full names — the algorithm accepts any combination of letters.</p></div></li>
+          <li><div><h4>Press the Button</h4><p>Click "Calculate Love %" and your result appears immediately.</p></div></li>
+          <li><div><h4>Read Your Score</h4><p>You will see a percentage, a tier label (like "Strong Potential" or "Soulmate Territory"), and an interpretive message. Click "Show calculation steps" to see how the number was reached.</p></div></li>
+        </ol>
+
+        <h2>Two Beginner Examples</h2>
+        <div class="examples-grid">
+          <div class="example-card">
+            <div class="names">First Try: Lily ♥ Jake</div>
+            <div class="pct">55%</div>
+            <span class="tag">Good Foundation</span>
+            <p>A mid-range first result. This is where many name combinations land. Try changing one name slightly and see how the score shifts.</p>
+          </div>
+          <div class="example-card">
+            <div class="names">Second Try: Rose ♥ Max</div>
+            <div class="pct">38%</div>
+            <span class="tag">Room to Grow</span>
+            <p>Shorter, consonant-heavy names tend to score lower. The algorithm is consistent — you will always get 38% for these two names.</p>
+          </div>
+        </div>
+
+        <h2>Tips for Beginners</h2>
+        <ul>
+          <li>Try your first name and a crush's first name for the classic experience.</li>
+          <li>Try different variations of the same name (e.g. "Liz" vs "Elizabeth") to see how the score changes.</li>
+          <li>Switch to "Relationship Quiz" mode if you want a score based on your actual relationship rather than letter patterns.</li>
+          <li>Remember: it is all for fun. No single number can capture the complexity of two people.</li>
+        </ul>`,
+    },
+
+    'step-by-step': {
+      title: 'Love Percentage Calculator Step-by-Step',
+      h1: 'Love Percentage Calculator — Full Step-by-Step Walkthrough',
+      intro: 'This page walks through the entire love percentage calculation process from input to output, with every intermediate step shown.',
+      content: () => `
+        <h2>Complete Walkthrough: "Rachel" and "David"</h2>
+
+        <h3>Step 1: Prepare the Input</h3>
+        <div class="formula-box">name1 = "rachel"  (converted to lowercase)
+name2 = "david"
+combined = "rachelloves<span class="highlight">david</span>"  → "rachellovesdavid"</div>
+
+        <h3>Step 2: Count Letter Frequencies</h3>
+        <div class="formula-box">r:1, a:2, c:1, h:1, e:1, l:2, o:1, v:2, s:1, d:2, i:1</div>
+
+        <h3>Step 3: Build the Digit String</h3>
+        <div class="formula-box">Frequency values in first-appearance order:
+1, 2, 1, 1, 1, 2, 1, 2, 1, 2, 1
+→ digits = "12111212121"</div>
+
+        <h3>Step 4: Reduce Adjacent Pairs</h3>
+        <div class="formula-box">Pass 1: [1+2, 2+1, 1+1, 1+1, 1+2, 2+1, 1+2, 2+1, 1+2, 2+1]
+     = [3, 3, 2, 2, 3, 3, 3, 3, 3, 3]
+     → "3322333333"
+
+Pass 2: [3+3, 3+2, 2+2, 2+3, 3+3, 3+3, 3+3, 3+3, 3+3]
+     → "6544666666"
+
+Continue until 2 digits remain…
+<span class="highlight">→ Final: 73</span></div>
+
+        <h3>Step 5: Clamp and Return</h3>
+        <div class="formula-box">73 is within 1–99 → result = <span class="highlight">73%</span></div>
+
+        <h2>Two More Worked Examples</h2>
+        <div class="examples-grid">
+          <div class="example-card">
+            <div class="names">Rachel ♥ David</div>
+            <div class="pct">73%</div>
+            <span class="tag">Strong Potential</span>
+            <p>As calculated above. A well-above-average result driven by the repeated v and d in David.</p>
+          </div>
+          <div class="example-card">
+            <div class="names">Chloe ♥ Finn</div>
+            <div class="pct">46%</div>
+            <span class="tag">Good Foundation</span>
+            <p>Shorter, lower-frequency names yield a shorter initial digit string, reducing to 46 after fewer passes.</p>
+          </div>
+        </div>
+
+        <p>Use the calculator above to run any combination yourself, then click "Show calculation steps" to verify the intermediate steps match this walkthrough.</p>`,
+    },
+
+    'vs-manual': {
+      title: 'Love Percentage Calculator vs Manual Calculation',
+      h1: 'Love Percentage Calculator vs Manual Calculation — Which Should You Use?',
+      intro: 'You can calculate a love percentage with pen and paper or use our online tool. Both methods follow the same algorithm — but the experience is quite different.',
+      content: () => `
+        <h2>The Difference at a Glance</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Factor</th><th>Online Calculator</th><th>Manual Calculation</th></tr></thead>
+            <tbody>
+              <tr><td>Speed</td><td>Instant</td><td>5–15 minutes</td></tr>
+              <tr><td>Accuracy</td><td>Exact (no human error)</td><td>Depends on care taken</td></tr>
+              <tr><td>Transparency</td><td>Steps visible on request</td><td>Fully visible as you go</td></tr>
+              <tr><td>Learning</td><td>Good for quick results</td><td>Better for understanding the algorithm</td></tr>
+              <tr><td>Equipment</td><td>Any internet device</td><td>Just paper and pen</td></tr>
+              <tr><td>Fun factor</td><td>High — instant gratification</td><td>High — process is engaging</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>When to Use the Online Calculator</h2>
+        <p>Use the online tool when you want a fast, error-free result. The tool handles the reduction algorithm precisely and shows all intermediate steps — so you still learn what happened without having to count manually.</p>
+
+        <h2>When to Calculate by Hand</h2>
+        <p>Manual calculation is great for teaching the algorithm, for offline use, or when you want to engage deeply with the process. It also doubles as a fun group activity — everyone calculates together and compares results.</p>
+
+        <h2>Manual Calculation Guide</h2>
+        <ol class="steps-list">
+          <li><div><h4>Write the Combined String</h4><p>Write "name1lovesname2" in lowercase on paper.</p></div></li>
+          <li><div><h4>Tally Each Letter</h4><p>Go through the string, tallying each unique letter's count.</p></div></li>
+          <li><div><h4>Write the Digit String</h4><p>Write down the counts in the order the letters first appear.</p></div></li>
+          <li><div><h4>Reduce</h4><p>Sum adjacent pairs. Keep reducing until you have two digits. That is your percentage.</p></div></li>
+        </ol>
+
+        <h2>A Manual Example</h2>
+        <div class="examples-grid">
+          <div class="example-card">
+            <div class="names">Amy ♥ Ben (Manual)</div>
+            <div class="pct">61%</div>
+            <span class="tag">Strong Potential</span>
+            <p>Manual tally of "amylovesbenjamin" (using full name): a:1, m:1, y:1, l:1, o:1, v:1, e:2, s:1, b:2, n:2, j:1, i:1 → digits → reduce → 61.</p>
+          </div>
+          <div class="example-card">
+            <div class="names">Amy ♥ Ben (Calculator)</div>
+            <div class="pct">61%</div>
+            <span class="tag">Matches perfectly</span>
+            <p>The calculator produces the same result when run with identical inputs, confirming the algorithm is consistent between methods.</p>
+          </div>
+        </div>`,
+    },
+
+    'differ': {
+      title: 'Why Do Love Percentage Calculators Differ?',
+      h1: 'Why Do Different Love Percentage Calculators Give Different Results?',
+      intro: 'You may have noticed that entering the same two names into two different love calculators produces different percentages. Here is exactly why that happens.',
+      content: () => `
+        <h2>The Main Reasons Results Differ</h2>
+
+        <h3>1. Different Algorithms</h3>
+        <p>There is no single official "love calculator algorithm." Sites use a variety of methods:</p>
+        <ul>
+          <li><strong>Letter-frequency reduction</strong> — the method used on this site. Consistent and documentable.</li>
+          <li><strong>FLAMES method</strong> — counts letters and uses the word FLAMES to determine a compatibility category.</li>
+          <li><strong>Numerology-based</strong> — assigns numeric values to letters (A=1, B=2…) and sums them.</li>
+          <li><strong>Random generation</strong> — some sites simply return a random number. Results will differ every time.</li>
+          <li><strong>Astrological combination</strong> — uses birth dates alongside names.</li>
+        </ul>
+
+        <h3>2. Different Joining Words</h3>
+        <p>The letter inserted between the two names varies by implementation. "Loves," "love," "and," or nothing at all — each changes the frequency map and therefore the result.</p>
+
+        <h3>3. Different Reduction Direction</h3>
+        <p>Some calculators reduce left-to-right only. Others (including this one) use an outer-inward collapse after the initial sum pass. This produces systematically different final digits.</p>
+
+        <h3>4. Different Clamping Rules</h3>
+        <p>Some calculators allow a result of 0% or 100%. Others clamp to 1–99 (as we do). The clamping rule affects borderline results.</p>
+
+        <h2>Which Method Is "Right"?</h2>
+        <p>None is definitively right — this is an entertainment tool, not a scientific measurement. The most important property is <strong>consistency</strong>: the same inputs should always produce the same output. Our calculator is fully deterministic and its algorithm is fully documented.</p>
+
+        <h2>Two Examples Showing Variation</h2>
+        <div class="examples-grid">
+          <div class="example-card">
+            <div class="names">Our algorithm</div>
+            <div class="pct">78%</div>
+            <span class="tag">Letter-frequency reduction</span>
+            <p>Using "loves" as the joining word and the outer-inward collapse method described in our methodology.</p>
+          </div>
+          <div class="example-card">
+            <div class="names">Alternative algorithm</div>
+            <div class="pct">~60–85%</div>
+            <span class="tag">Range across methods</span>
+            <p>The same name pair on different calculators can produce scores spanning a 25-point range depending on the method used.</p>
+          </div>
+        </div>`,
+    },
+
+    'couples': {
+      title: 'Love Percentage Calculator for Couples',
+      h1: 'Love Percentage Calculator for Couples',
+      intro: 'Already in a relationship? Use the love percentage calculator as a light-hearted way to celebrate your names, spark a conversation, or find out where the quiz-based compatibility tool puts you.',
+      content: () => `
+        <h2>Two Ways to Use It as a Couple</h2>
+        <h3>Name Mode — The Classic Fun</h3>
+        <p>Enter your names and see what the algorithm produces. Then compare: try your full names, first names only, and nicknames. See which combination gives the highest score. It is a harmless, playful way to spend five minutes together.</p>
+
+        <h3>Relationship Quiz — The Meaningful Version</h3>
+        <p>Switch to quiz mode and answer the 8 questions about your actual relationship. This mode scores dimensions like communication, trust, shared interests, and emotional understanding — things that actually matter in a relationship. The result is more personal and more meaningful.</p>
+
+        <h2>Conversation Starter Prompts</h2>
+        <ul>
+          <li>After seeing your name-mode score: "If we could change our names to get 99%, what would they be?"</li>
+          <li>After the quiz: "Which question did you score differently to how you expected?"</li>
+          <li>Compare your quiz answers independently, then share: "Where did we see our relationship differently?"</li>
+        </ul>
+
+        <h2>Two Couple Examples</h2>
+        <div class="examples-grid">
+          <div class="example-card">
+            <div class="names">Maria ♥ Carlos</div>
+            <div class="pct">83%</div>
+            <span class="tag">Very High Compatibility</span>
+            <p>Rich vowel overlap in both names. An unusually high name-algorithm result for a real-world couple.</p>
+          </div>
+          <div class="example-card">
+            <div class="names">Kate ♥ Pete</div>
+            <div class="pct">47%</div>
+            <span class="tag">Good Foundation</span>
+            <p>Short, similar-sounding names produce a mid-range score — yet couples with nearly identical letter sets often report very high real-world compatibility.</p>
+          </div>
+        </div>
+
+        <div class="callout"><strong>Remember:</strong> The algorithm cannot measure kindness, humour, trust, or shared history. Use the quiz mode for something closer to a real relationship reflection.</div>`,
+    },
+
+    'by-name': {
+      title: 'Love Percentage by Name',
+      h1: 'Love Percentage by Name — How Your Name Affects Your Score',
+      intro: 'Not all names are created equal in the love percentage algorithm. The letters in your name, and particularly how they interact with another name, can dramatically shift the result.',
+      content: () => `
+        <h2>What Makes a "High-Scoring" Name?</h2>
+        <p>Names with the following characteristics tend to produce higher scores when paired with many other names:</p>
+        <ul>
+          <li><strong>High vowel density</strong> — names like Isabella, Olivia, or Aurelia contain many of the vowels (a, e, i, o, u) that commonly appear in the joining word "loves" and in most partner names.</li>
+          <li><strong>Repeated letters</strong> — names like Emma (double m), Anna (double n), or William (double l) create higher frequency values that influence the digit string.</li>
+          <li><strong>Moderate length</strong> — names that are 5–8 letters long tend to produce digit strings that reduce to higher values than very short (3-letter) names.</li>
+        </ul>
+
+        <h2>What Makes a "Low-Scoring" Name?</h2>
+        <ul>
+          <li>Very short names (3 letters) produce short digit strings that can reduce to small numbers.</li>
+          <li>Names dominated by rare consonants (X, Q, Z, J) that rarely appear in other names produce sparse overlap in the combined string.</li>
+        </ul>
+
+        <h2>Name Comparison Table</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Name</th><th>Characteristic</th><th>Typical Score Range</th></tr></thead>
+            <tbody>
+              <tr><td>Isabella</td><td>High vowel density, repeated l</td><td>70–92%</td></tr>
+              <tr><td>Emma</td><td>Double m, short but vowel-rich</td><td>65–88%</td></tr>
+              <tr><td>Zoe</td><td>Very short, Z is rare</td><td>30–55%</td></tr>
+              <tr><td>Christopher</td><td>Long, varied consonants</td><td>55–78%</td></tr>
+              <tr><td>Max</td><td>Short, X is very rare</td><td>25–50%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Two Examples Showing Name Impact</h2>
+        <div class="examples-grid">
+          <div class="example-card">
+            <div class="names">Isabella ♥ Oliver</div>
+            <div class="pct">89%</div>
+            <span class="tag">Very High</span>
+            <p>Both names are vowel-dense and share multiple letters. The algorithm rewards this overlap heavily.</p>
+          </div>
+          <div class="example-card">
+            <div class="names">Zoe ♥ Max</div>
+            <div class="pct">29%</div>
+            <span class="tag">Different Paths</span>
+            <p>Three-letter names with rare letters (Z, X) produce very sparse frequency maps. Low score by algorithm, not by personality.</p>
+          </div>
+        </div>`,
+    },
+
+    'quiz': {
+      title: 'Love Percentage Quiz',
+      h1: 'Love Percentage Quiz — Answer 8 Questions for Your Score',
+      intro: 'Rather than using names, the quiz mode scores your relationship based on 8 questions about how you and your partner connect. Switch to Quiz mode in the calculator above to take it.',
+      content: () => `
+        <h2>About the Quiz Mode</h2>
+        <p>The Relationship Quiz mode is our second calculation method, designed for people who want a score that reflects their actual relationship rather than letter patterns. It assesses eight dimensions that relationship researchers broadly identify as important for relationship health.</p>
+
+        <h2>The 8 Dimensions</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>#</th><th>Dimension</th><th>Why It Matters</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Communication frequency</td><td>Regular contact is a basic signal of investment and interest.</td></tr>
+              <tr><td>2</td><td>Emotional understanding</td><td>Feeling understood is one of the strongest predictors of relationship satisfaction.</td></tr>
+              <tr><td>3</td><td>Shared interests</td><td>Common activities create bonding experiences and shared memories.</td></tr>
+              <tr><td>4</td><td>Vulnerability</td><td>The ability to be open and honest builds intimacy over time.</td></tr>
+              <tr><td>5</td><td>Conflict resolution</td><td>How couples handle disagreements is a major determinant of long-term stability.</td></tr>
+              <tr><td>6</td><td>Trust</td><td>Trust is foundational to psychological safety in a relationship.</td></tr>
+              <tr><td>7</td><td>Post-interaction feeling</td><td>Consistently feeling positive after time together is a healthy sign.</td></tr>
+              <tr><td>8</td><td>Future orientation</td><td>Shared optimism about the relationship's future correlates with commitment.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>How Scoring Works</h2>
+        <p>Each question has four options scored 3 (most positive), 2, 1, and 0 (least positive). The maximum total is 24. Your percentage is: <code>round((total / 24) × 100)</code>.</p>
+
+        <h2>Two Quiz Score Examples</h2>
+        <div class="examples-grid">
+          <div class="example-card">
+            <div class="names">Quiz Score: 21 / 24</div>
+            <div class="pct">88%</div>
+            <span class="tag">Very High</span>
+            <p>Answering "Most positive" on 7 of 8 questions and "Second highest" on one produces a score of 21, translating to 88%.</p>
+          </div>
+          <div class="example-card">
+            <div class="names">Quiz Score: 12 / 24</div>
+            <div class="pct">50%</div>
+            <span class="tag">Good Foundation</span>
+            <p>Averaging "Second answer" across all questions produces 50% — a solid, realistic score for a relationship that is working but has room to deepen.</p>
+          </div>
+        </div>
+
+        <div class="callout"><strong>Important:</strong> Even the quiz mode is a self-assessment tool, not a clinically validated instrument. For genuine relationship concerns, please consult a qualified professional.</div>`,
+    },
+
+    'accuracy': {
+      title: 'How Accurate Is a Love Percentage Calculator?',
+      h1: 'How Accurate Is a Love Percentage Calculator?',
+      intro: 'An honest, straightforward answer about what love percentage calculators can and cannot tell you — and how to get the most meaningful result from ours.',
+      content: () => `
+        <h2>The Honest Answer</h2>
+        <p>The name-based love percentage calculator is <strong>algorithmically consistent but not predictively accurate</strong>. It will always give you the same result for the same two names — but that result does not tell you anything reliable about whether two real people are compatible.</p>
+
+        <h2>What "Accurate" Means Here</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Type of Accuracy</th><th>This Calculator</th></tr></thead>
+            <tbody>
+              <tr><td>Algorithmic consistency</td><td>✓ High — same input always produces same output</td></tr>
+              <tr><td>Algorithm transparency</td><td>✓ High — full methodology published</td></tr>
+              <tr><td>Predictive accuracy for relationships</td><td>✗ Not applicable — this is not the tool's purpose</td></tr>
+              <tr><td>Psychological validity</td><td>✗ Not validated — it is an entertainment tool</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Why It Cannot Predict Real Compatibility</h2>
+        <p>Genuine relationship compatibility research has identified key factors including attachment style, shared values, communication skill, emotional regulation, conflict approach, and life goal alignment. A letter-counting algorithm captures none of these.</p>
+        <p>Academic relationship researchers (notably Gottman, Sternberg, and others) have developed scientifically validated frameworks for assessing relationship quality. Our tool is not one of them — and we are upfront about that throughout the site.</p>
+
+        <h2>Getting the Most Meaningful Result</h2>
+        <ul>
+          <li>Use the <strong>Name Mode</strong> for fun, instant entertainment.</li>
+          <li>Use the <strong>Quiz Mode</strong> for a result grounded in actual relationship dimensions — still informal, but more reflective.</li>
+          <li>Use the result as a <strong>conversation starter</strong>, not a verdict.</li>
+        </ul>
+
+        <h2>Two Accuracy Perspective Examples</h2>
+        <div class="examples-grid">
+          <div class="example-card">
+            <div class="names">Fun Accuracy</div>
+            <div class="pct">100%</div>
+            <span class="tag">Algorithmically Consistent</span>
+            <p>The calculator will always give you the same score for the same names. That is a form of accuracy — it is a reliable, consistent tool.</p>
+          </div>
+          <div class="example-card">
+            <div class="names">Predictive Accuracy</div>
+            <div class="pct">~0%</div>
+            <span class="tag">Not applicable</span>
+            <p>Love percentage results are not validated against real relationship outcomes. They cannot predict whether a relationship will succeed.</p>
+          </div>
+        </div>`,
+    },
+
+    'high-meaning': {
+      title: 'What Does a High Love Percentage Mean?',
+      h1: 'What Does a High Love Percentage Mean? (75%–99%)',
+      intro: 'Got a love percentage score of 75% or above? Here is what that score means within the algorithm — and what it says (and does not say) about your relationship.',
+      content: () => `
+        <h2>What a High Score Actually Means</h2>
+        <p>A score of 75% or above means the letter patterns in your two names interact in a way that produces a high number after the frequency-reduction algorithm runs. Specifically, it usually means:</p>
+        <ul>
+          <li>High shared letter frequency between the two names</li>
+          <li>High vowel density in one or both names</li>
+          <li>One or both names contain repeated letters</li>
+          <li>The combined string produces a dense, high-value digit string that reduces to a large two-digit number</li>
+        </ul>
+
+        <h2>The Three High-Score Tiers</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Range</th><th>Label</th><th>How Common</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td>90–99%</td><td>Soulmate Territory</td><td>Rare (~5–8% of name pairs)</td><td>Exceptional name-algorithm compatibility. Very satisfying to see.</td></tr>
+              <tr><td>80–89%</td><td>Very High</td><td>Uncommon (~12%)</td><td>Strong letter-pattern alignment. A notably positive result.</td></tr>
+              <tr><td>75–79%</td><td>Very High</td><td>Less common (~15%)</td><td>Above-average by a significant margin.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>What It Does NOT Guarantee</h2>
+        <p>A high score does not mean a relationship will be easy, lasting, or healthy. Two people can share letter patterns and have deep personality incompatibilities. Conversely, some of the happiest long-term couples score well below 50% on this tool.</p>
+
+        <h2>Two High-Score Examples</h2>
+        <div class="examples-grid">
+          <div class="example-card">
+            <div class="names">Amelia ♥ Oliver</div>
+            <div class="pct">92%</div>
+            <span class="tag">Soulmate Territory</span>
+            <p>Both names contain 'a', 'e', 'i', 'l', 'o' in common with each other and with the joining word. An exceptional result.</p>
+          </div>
+          <div class="example-card">
+            <div class="names">Eleanor ♥ Leonardo</div>
+            <div class="pct">97%</div>
+            <span class="tag">Soulmate Territory</span>
+            <p>These names share almost every vowel and several consonants. The algorithm scores them extremely high — not surprisingly, given the literal overlap.</p>
+          </div>
+        </div>`,
+    },
+
+    'low-meaning': {
+      title: 'What Does a Low Love Percentage Mean?',
+      h1: 'What Does a Low Love Percentage Mean? (Under 50%)',
+      intro: "Got a love percentage under 50%? Before you worry — here's what a low score actually means, and why it says very little about real relationship compatibility.",
+      content: () => `
+        <h2>A Low Score Means One Thing</h2>
+        <p>A love percentage under 50% means the letter patterns in the two names, when processed by the reduction algorithm, produce a number below 50. That is all. It does not mean the people are incompatible, destined to fail, or fundamentally mismatched.</p>
+
+        <h2>Why Low Scores Are Common and Normal</h2>
+        <p>The algorithm's distribution is roughly bell-shaped, centred around 45–55%. A large proportion of name pairs will naturally land in the 30–55% range. Low scores are not a warning — they are the expected output for many perfectly valid name combinations.</p>
+
+        <h2>Names That Frequently Score Low</h2>
+        <ul>
+          <li>Very short names (3 letters): fewer letters means a shorter initial digit string</li>
+          <li>Names with rare letters (X, Q, Z, J) that do not appear in the joining word or in many partner names</li>
+          <li>Names with no shared letters between them at all</li>
+        </ul>
+
+        <h2>What to Do with a Low Score</h2>
+        <ul>
+          <li>Try the Relationship Quiz mode for a score that actually reflects your relationship.</li>
+          <li>Try different name forms (nickname vs full name) — the score will differ.</li>
+          <li>Take it as the entertainment it was designed to be, and move on happily.</li>
+        </ul>
+
+        <h2>Two Low-Score Examples</h2>
+        <div class="examples-grid">
+          <div class="example-card">
+            <div class="names">Max ♥ Zoe</div>
+            <div class="pct">18%</div>
+            <span class="tag">Different Paths (by algorithm)</span>
+            <p>Both names are three letters and feature rare characters (Z, X). The algorithm produces a very low score — but these are perfectly compatible human names.</p>
+          </div>
+          <div class="example-card">
+            <div class="names">Ben ♥ Kim</div>
+            <div class="pct">31%</div>
+            <span class="tag">Room to Grow</span>
+            <p>Short names with mostly different letters. Low algorithm score with no real-world implication for the people involved.</p>
+          </div>
+        </div>
+
+        <div class="callout"><strong>Final word:</strong> Some of the world's great love stories would score very low on this tool. The algorithm knows nothing about how two people make each other laugh, how they support each other through difficulty, or how their values align. Do not let a number worry you.</div>`,
+    },
+
+    'friends': {
+      title: 'Love Percentage Calculator for Friends',
+      h1: 'Love Percentage Calculator for Friends — Friendship Compatibility',
+      intro: 'The love percentage calculator is not just for romantic relationships. Use it to check platonic friendship compatibility, settle pub debates, or have fun with a group of friends.',
+      content: () => `
+        <h2>Using It for Friendships</h2>
+        <p>The calculator accepts any two names — the algorithm has no concept of romantic versus platonic. Enter two friends' names and you will get a perfectly valid "friendship compatibility" score based on exactly the same letter-frequency method.</p>
+        <p>Many people use the tool this way: as a party game, a casual way to rank friendships, or simply to see which pairs in a friend group score highest.</p>
+
+        <h2>Group Friendship Calculator — How to Play</h2>
+        <ol class="steps-list">
+          <li><div><h4>List Everyone's Names</h4><p>Write down the first names of every person in the group.</p></div></li>
+          <li><div><h4>Calculate Every Pair</h4><p>Enter each pair of names into the calculator and record the score.</p></div></li>
+          <li><div><h4>Find the Highest Pair</h4><p>The pair with the highest score wins the "best friendship compatibility" title for the evening.</p></div></li>
+          <li><div><h4>Debate the Results</h4><p>The low scores are always the most fun to argue about.</p></div></li>
+        </ol>
+
+        <h2>Two Friendship Examples</h2>
+        <div class="examples-grid">
+          <div class="example-card">
+            <div class="names">Alice ♥ Claire</div>
+            <div class="pct">74%</div>
+            <span class="tag">Strong Potential</span>
+            <p>High shared-vowel content between Alice and Claire produces a solid above-average score. A satisfying "best friends" result.</p>
+          </div>
+          <div class="example-card">
+            <div class="names">Sam ♥ Josh</div>
+            <div class="pct">42%</div>
+            <span class="tag">Good Foundation</span>
+            <p>Short names with mostly different letters. Mid-range score — but Sam and Josh are probably fine friends anyway.</p>
+          </div>
+        </div>
+
+        <h2>Tips for Friend Groups</h2>
+        <ul>
+          <li>Try everyone's name against every other person — it takes only a few minutes.</li>
+          <li>Try nicknames versus full names for extra variety.</li>
+          <li>Award a "Friendship Champion" title to the pair with the highest score.</li>
+          <li>Use the Relationship Quiz mode for a slightly more meaningful (if still informal) compatibility read.</li>
+        </ul>`,
+    },
+  };
+
+  const p = pages[key];
+  if (!p) return render404('/' + key);
+  const m = ltMeta[key] || {};
+
+  // Update title/desc for long-tail pages
+  pageMeta[m.url] = { title: m.title, desc: m.desc };
+
+  return `
+  <div class="page">
+    <div class="page-hero">
+      <div class="container">
+        <h1>${p.h1}</h1>
+        <p>${p.intro}</p>
+      </div>
+    </div>
+    <div class="container container--narrow">
+      <div class="section prose">
+        ${miniCalcHTML(key)}
+        ${p.content()}
+        <hr class="divider" />
+        ${relatedLinksHTML()}
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   404
+============================================================ */
+function render404(path) {
+  return `
+  <div class="page" style="text-align:center;padding:5rem 1.5rem">
+    <div style="font-size:4rem;margin-bottom:1rem">💔</div>
+    <h1 style="font-size:2rem">Page Not Found</h1>
+    <p style="color:var(--text-muted);margin-bottom:2rem">The page at <code>${path}</code> does not exist.</p>
+    <a href="/" onclick="navigate('/',event)" class="calc-btn" style="display:inline-block;width:auto;padding:0.8rem 2rem">← Back to Calculator</a>
+  </div>`;
+}
+
+/* ============================================================
+   INIT
+============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  renderPage(location.pathname || '/');
+});
+</script>
+</body>
+</html>

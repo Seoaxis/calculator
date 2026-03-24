@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Disallow parameterized or utility states
+Disallow: /?*
+
+Sitemap: https://lovepercentagecalc.com/sitemap.xml
